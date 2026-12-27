@@ -23,37 +23,37 @@
 <!-- mod_flashcard/freebuttons -->
     <tr>
         <td width="200px">
-            <p>{{#str}}cardsremaining, mod_flashcard{{/str}}: <span id="remain">{{subquestionscpount}}</span></p>
+            <p>{{#str}}cardsremaining, mod_flashcard{{/str}}: <span id="remain">{{subquestionscount}}</span></p>
         </td>
     </tr>
 
     <tr>
         <td width="200px">
-            <input id="next" type="button" value="{{#str}}next, mod_flashcard{{/str}}" onclick="javascript:next_card()" />
+            <input id="next" class="btn btn-primary" type="button" value="{{#str}}next, mod_flashcard{{/str}}" onclick="javascript:next_card()" />
         </td>
     </tr>
 
     <tr>
         <td width="200px">
-            <input id="previous" type="button" value="{{#str}}previous, mod_flashcard{{/str}}" onclick="javascript:previous_card()" />
+            <input id="previous" class="btn btn-primary" type="button" value="{{#str}}previous, mod_flashcard{{/str}}" onclick="javascript:previous_card()" />
         </td>
     </tr>
 
     <tr>
         <td width="200px">
-            <input id="remove" type="button" value="{{#str}}removecard, mod_flashcard{{/str}}" onclick="javascript:remove_card()" />
+            <input id="remove" class="btn btn-primary" type="button" value="{{#str}}removecard, mod_flashcard{{/str}}" onclick="javascript:remove_card()" />
         </td>
     </tr>
 
     <tr>
         <td width="200px">
-            <input type="button" value="{{#str}}reset, mod_flashcard{{/str}}" onclick="javascript:location.reload()" />
+            <input class="btn btn-primary" type="button" value="{{#str}}reset, mod_flashcard{{/str}}" onclick="javascript:location.reload()" />
         </td>
     </tr>
 
     <tr>
         <td width="200px" align="center" colspan="2">
-            <br/><a href="{{{courseurl}}}">{{#str}}backtocourse, mod_flashcard{{/str}}</a>
+            <br/><a class="btn btn-secondary" href="{{{courseurl}}}">{{#str}}backtocourse, mod_flashcard{{/str}}</a>
         </td>
     </tr>
 <!-- /mod_flashcard/freebuttons -->

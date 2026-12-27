@@ -18,20 +18,22 @@
  * This page prints a particular instance of a flashcard
  *
  * @package mod_flashcard
- * @category mod
  * @author Gustav Delius
  * @author Valery Fremaux
  * @author Tomasz Muras
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 require('../../config.php');
 require_once($CFG->dirroot.'/mod/flashcard/lib.php');
 
 $id = required_param('id', PARAM_INT); // Course id.
 
-if (!$course = $DB->get_record('course', ['id' => $id])) {
-    print_error('coursemisconf');
-}
+$course = $DB->get_record('course', ['id' => $id], '*', MUST_EXIST);
 
 // Security.
 

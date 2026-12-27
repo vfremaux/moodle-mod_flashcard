@@ -17,13 +17,18 @@
 /**
  * This page prints a particular instance of a flashcard
  *
- * @package mod_flashcard
- * @category mod
- * @author Gustav Delius
- * @author Valery Fremaux
- * @author Tomasz Muras
- * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @package     mod_flashcard
+ * @author      Gustav Delius (original)
+ * @author      Tomasz Muras
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 require('../../config.php');
 require_once($CFG->dirroot.'/mod/flashcard/lib.php');
 require_once($CFG->dirroot.'/mod/flashcard/locallib.php');
@@ -54,25 +59,13 @@ $url = new moodle_url('/mod/flashcard/view.php', $params);
 
 $PAGE->set_url($url);
 if ($id) {
-    if (! $cm = $DB->get_record('course_modules', ['id' => $id])) {
-        print_error('invalidcoursemodule');
-    }
-    if (! $course = $DB->get_record('course', ['id' => $cm->course])) {
-        print_error('coursemisconf');
-    }
-    if (! $flashcard = $DB->get_record('flashcard', ['id' => $cm->instance])) {
-        print_error('errorinvalidflashcardid', 'flashcard');
-    }
+    $cm = $DB->get_record('course_modules', ['id' => $id], '*', MUST_EXIST);
+    $course = $DB->get_record('course', ['id' => $cm->course], '*', MUST_EXIST);
+    $flashcard = $DB->get_record('flashcard', ['id' => $cm->instance], '*', MUST_EXIST);
 } else {
-    if (! $flashcard = $DB->get_record('flashcard', ['id' => $f])) {
-        print_error('invalidcoursemodule');
-    }
-    if (! $course = $DB->get_record('course', ['id' => $flashcard->course])) {
-        print_error('coursemisconf');
-    }
-    if (! $cm = get_coursemodule_from_instance('flashcard', $flashcard->id, $course->id)) {
-        print_error('errorinvalidflashcardid', 'flashcard');
-    }
+    $flashcard = $DB->get_record('flashcard', ['id' => $f], '*', MUST_EXIST);
+    $course = $DB->get_record('course', ['id' => $flashcard->course], '*', MUST_EXIST);
+    $cm = get_coursemodule_from_instance('flashcard', $flashcard->id, $course->id, MUST_EXIST);
 }
 // M4
 $PAGE->set_cm($cm);
@@ -129,6 +122,15 @@ if (!empty($flashcard->extracss)) {
 }
 
 // Determine the current tab.
+if (empty($view)) {
+    $view = 'play';
+}
+
+if (($view == 'play') && ($flashcard->models == FLASHCARD_MODEL_FREEUSE)) {
+    $view = 'freeplay';
+} else if (($view == 'freeplay') && ($flashcard->models == FLASHCARD_MODEL_LEITNER)) {
+    $view = 'play';
+}
 
 switch ($view) {
     case 'checkdecks': {
@@ -160,13 +162,6 @@ switch ($view) {
         $currenttab = 'manage';
         break;
     }
-
-    default:
-        $currenttab = 'play';
-}
-
-if ($action == 'import') {
-    $currenttab = 'import';
 }
 
 // Print tabs.

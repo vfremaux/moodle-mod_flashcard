@@ -17,46 +17,59 @@
 /**
  * This view allows playing with a deck
  *
- * @package mod_flashcard
- * @category mod
- * @author Gustav Delius
- * @author Valery Fremaux
+ * @package     mod_flashcard
+ * @author      Gustav Delius (original)
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+require_once($CFG->libdir.'/completionlib.php');
 
 $PAGE->requires->js('/mod/flashcard/players/flowplayer/flowplayer.js');
 
+use mod_flashcard\playview_controller;
+
 // Invoke controller.
 
-// We need it in controller.
-$deck = required_param('deck', PARAM_INT);
+// We need it in controller. Deck is the deck number on a Leitner play.
+// Defaults to 1 when coming in.
+$deck = optional_param('deck', 1, PARAM_INT);
 
-$subquestions = $DB->get_records('flashcard_deckdata', ['flashcardid' => $flashcard->id]);
+$allcards = $DB->get_records('flashcard_deckdata', ['flashcardid' => $flashcard->id]);
+
+if (empty($allcards)) {
+    // Empty flashcard.
+    echo $out;
+    echo $OUTPUT->box_start();
+    echo get_string('undefinedquestionset', 'flashcard');
+    echo $OUTPUT->box_end();
+    echo $OUTPUT->footer($course);
+    return;
+}
 
 if ($action != '') {
-    include($CFG->dirroot.'/mod/flashcard/playview.controller.php');
+    $controller = new playview_controller($flashcard, $cm, $url);
+    $controller->receive($action);
+    $controller->process();
 }
 
 // Unmark state for this deck.
 $params = ['userid' => $USER->id, 'flashcardid' => $flashcard->id, 'deck' => $deck];
 $DB->delete_records('flashcard_userdeck_state', $params);
 
-if (empty($subquestions)) {
-    echo $out;
-    echo $OUTPUT->box_start();
-    echo print_string('undefinedquestionset', 'flashcard');
-    echo $OUTPUT->box_end();
-    echo $OUTPUT->footer($course);
-    return;
-}
-
 if (!isset($SESSION->flashcard_consumed)) {
     $consumed = [];
 } else {
     $consumed = explode(',', $SESSION->flashcard_consumed);
 }
-$subquestions = [];
+
 if (!empty($consumed)) {
     list($usql, $inparams) = $DB->get_in_or_equal($consumed, SQL_PARAMS_QM, 'param0000', false); // Negative IN.
     $select = "
@@ -104,6 +117,4 @@ if ($cards = $DB->get_records_select('flashcard_card', $select, $params)) {
 echo $out;
 
 // Randomize and get a question (obviously it is not a consumed question).
-
-
 echo $renderer->playview($flashcard, $cm, $cards, $subquestions);

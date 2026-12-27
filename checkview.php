@@ -18,13 +18,17 @@
  * This view allows checking deck states
  *
  * @package mod_flashcard
- * @category mod
  * @author Gustav Delius
  * @contributors Valery Fremaux
  * @version Moodle 2.0
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Print deferred header.
 

@@ -16,18 +16,25 @@
 
 /**
  * @package     mod_flashcard
- * @category    mod
  * @author      Gustav Delius
  * @author      Tomas Muraz
- * @author      Valery Fremaux
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
  *
  * Master renderer
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once($CFG->dirroot.'/repository/lib.php');
 
+/**
+ * Main plugin renderer.
+ */
 class mod_flashcard_renderer extends plugin_renderer_base {
 
     public function filepicker($elname, $value, $contextid, $filearea, $cardid, $maxbytes, $acceptedtypes = '*') {
@@ -411,7 +418,14 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         return $this->output->render_from_template('mod_flashcard/cardcounts', $template);
     }
 
-    public function playview(&$flashcard, &$cm, &$cards, &$subquestions) {
+    /**
+     * Print the common play view
+     * @param object $flashcard
+     * @param object $cm
+     * @param array $cards
+     * @param array $subquestions
+     */
+    public function playview($flashcard, $cm, $cards, $subquestions) {
         global $DB;
 
         $thisurl = new moodle_url('/mod/flashcard/view.php');
@@ -527,22 +541,36 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         return $str;
     }
 
+	/**
+	 * Prints result table
+	 */
     public function finishtable() {
 
         $template = new StdClass;
         return $this->output->render_from_template('mod_flashcard/finished', $template);
     }
 
-    public function freebuttons(&$subquestions) {
+    /**
+     * Print free action buttons
+     * @param array $subquestionscount
+     */
+    public function freebuttons($subquestionscount) {
         global $COURSE;
 
         $template = new StdClass;
+        $template->subquestionscount = $subquestioncount;
         $template->courseurl = new moodle_url('/course/view.php', ['id' => $COURSE->id]);
 
         return $this->output->render_from_template('mod_flashcard/freebuttons', $template);
     }
 
-    public function check_decks(&$flashcard, &$cm, &$decks) {
+    /**
+     * First load on flascard in session, checks and make the
+     * @param object $flashcard
+     * @param object $cm
+     * @param array $decks
+     */
+    public function check_decks($flashcard, $cm, $decks) {
 
         $template = new StdClass;
 

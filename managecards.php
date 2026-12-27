@@ -15,13 +15,51 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package   mod_flashcard
- * @category  mod
+ * Manage cards screen
+ *
+ * @package mod_flashcard
+ * @author Valery Fremaux
+ * @author Tomasz Muras
+ * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 defined('MOODLE_INTERNAL') || die ();
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+use mod_flashcard\manageview_controller;
+
+if ($action == 'delete' && !optional_param('confirm', 0, PARAM_BOOL)) {
+    // Deletion cannot be undone : ask first. Only cards of this flashcard are concerned.
+    $todelete = [];
+    if ($items = optional_param_array('items', [], PARAM_INT)) {
+        [$insql, $inparams] = $DB->get_in_or_equal($items);
+        $inparams[] = $flashcard->id;
+        $todelete = $DB->get_records_select('flashcard_deckdata', "id $insql AND flashcardid = ?", $inparams, 'id', 'id');
+    }
+
+    if ($todelete) {
+        $cancelurl = new moodle_url('/mod/flashcard/view.php', ['id' => $cm->id, 'view' => 'manage']);
+        $confirmurl = new moodle_url($cancelurl, ['what' => 'delete', 'confirm' => 1]);
+        foreach (array_keys($todelete) as $ix => $cardid) {
+            $confirmurl->param("items[$ix]", $cardid);
+        }
+
+        echo $out;
+        echo $OUTPUT->confirm(get_string('confirmdeletecards', 'flashcard', count($todelete)), $confirmurl, $cancelurl);
+        return;
+    }
+
+    // Nothing to delete.
+    $action = '';
+}
+
 if ($action) {
-    include($CFG->dirroot.'/mod/flashcard/manageview.controller.php');
+    $controller = new manageview_controller($flashcard, $cm, $url);
+    $controller->receive($action);
+    $controller->process();
 }
 
 $pagesize = 20;
@@ -34,7 +72,8 @@ $from = $page * $pagesize;
 
 echo $out;
 
-$cards = $DB->get_records('flashcard_deckdata', ['flashcardid' => $flashcard->id], 'id', '*', $from, $pagesize);
+$params = ['flashcardid' => $flashcard->id];
+$cards = $DB->get_records('flashcard_deckdata', $params, 'id', '*', $from, $pagesize);
 
 $backstr = get_string('backside', 'flashcard');
 $frontstr = get_string('frontside', 'flashcard');
@@ -84,17 +123,19 @@ if ($cards) {
         $command = '<a href="'.$editurl.'">'.$pix.'</a>';
 
         $pix = '<img class="icon" src="'.$OUTPUT->image_url('t/delete').'" />';
-        $params = ['id' => $id, 'view' => 'manage', 'what' => 'delete', 'items[]' => $card->id];
+        $params = ['id' => $id, 'view' => 'manage', 'what' => 'delete', 'items[]' => $card->id, 'sesskey' => sesskey()];
         $deleteurl = new moodle_url('/mod/flashcard/view.php', $params);
         $command .= ' <a href="'.$deleteurl.'">'.$pix.'</a>';
         $table->data[] = [$check, $back, $front, $command];
         $i++;
     }
 
+    // The page url may hold the delete command.
+    $url = new moodle_url('/mod/flashcard/view.php', ['id' => $id, 'view' => 'manage']);
     echo '<center>';
-    echo $OUTPUT->paging_bar($allcards, $page, $pagesize, $url.'?id='.$id.'&view=manage', 'page');
+    echo $OUTPUT->paging_bar($allcards, $page, $pagesize, $url, 'page');
     echo '</center>';
-    echo '<form name="deletecards" action="'.$url.'" method="get">';
+    echo '<form name="deletecards" action="'.$url->out_omit_querystring().'" method="get">';
     echo '<input type="hidden" name="sesskey" value="'.sesskey().'" />';
     echo '<input type="hidden" name="view" value="manage" />';
     echo '<input type="hidden" name="what" value="delete" />';
@@ -102,7 +143,6 @@ if ($cards) {
     echo html_writer::table($table);
     echo '</form>';
     echo '<center>';
-    $url = new moodle_url('/mod/flashcard/view.php', ['id' => $id, 'view' => 'manage']);
     echo $OUTPUT->paging_bar($allcards, $page, $pagesize, $url, 'page');
     echo '</center>';
 } else {

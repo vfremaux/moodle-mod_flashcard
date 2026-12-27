@@ -44,7 +44,7 @@
         <KEY NAME="primary" TYPE="primary" FIELDS="id" COMMENT="Primary key for flashcard"/>
       </KEYS>
     </TABLE>
-    <TABLE NAME="flashcard_card" COMMENT="A table to distribute cards into decks">
+    <TABLE NAME="flashcard_card" COMMENT="A table to distribute cards into user's decks">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" COMMENT="id of the table, please edit me"/>
         <FIELD NAME="flashcardid" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="false" COMMENT="the flashcard instance"/>

@@ -15,14 +15,18 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Strings for component 'flashcard', language 'en'
+ * Strings for component 'flashcard'
  *
  * @package     mod_flashcard
- * @copyright   Valery Fremaux, Tomasz Muras
+ * @author      Valery Fremaux, Tomasz Muras
+ * @copyright   Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// Capabilities.
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['addone'] = 'Add a new question';
 $string['addthree'] = 'Add three new questions';
 $string['answer'] = 'Answers';
@@ -54,6 +58,7 @@ $string['completiondiscussionshelp'] = 'requiring that all cards are viewed at l
 $string['completionallgoodenabled'] = 'Require all cards are known';
 $string['completionallviewed'] = 'Requires all cards have ven viewed';
 $string['confirm'] = 'Confirm:';
+$string['confirmdeletecards'] = 'You are about to permanently delete {$a} card(s), with their media files and the progress of the students on them. Do you want to continue?';
 $string['counters'] = 'Counters';
 $string['crontask'] = 'Cron task for flashcard';
 $string['customisationfiles'] = 'Card customisation files';
@@ -88,7 +93,6 @@ $string['fieldsep'] = 'Field separator:';
 $string['flashcard:addinstance'] = 'Add a flashcard';
 $string['flashcard:canplayfree'] = 'Play free';
 $string['flashcard:manage'] = 'Manage the cards';
-
 $string['flashcardneedsreview'] = 'Flashcard needs review';
 $string['flipdeck'] = 'Flip answers and questions';
 $string['forcereload'] = 'Force reloading from question';
@@ -176,9 +180,6 @@ $string['userdecks'] = 'Users\' decks';
 $string['userdecksummary'] = 'Deck {$a->deckid}: {$a->count} cards ({$a->cardcount} hits in total on the deck)';
 $string['video'] = 'Video';
 $string['viewed'] = 'Viewes';
-
-
-
 
 /* Strings for the help section */
 

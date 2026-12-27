@@ -16,12 +16,18 @@
 
 /**
  * Library of functions and constants for module flashcard
- * @package mod_flashcard
- * @category mod
- * @author Gustav Delius
- * @contributors Valery Fremaux
+ *
+ * @package     mod_flashcard
+ * @author      Gustav Delius
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once($CFG->dirroot.'/lib/ddllib.php');
 require_once($CFG->dirroot.'/mod/flashcard/locallib.php');
@@ -119,7 +125,7 @@ function flashcard_add_instance($flashcard) {
 
     // weird hack
     // Quickform fails getting thios value in $data.
-    $flashcard->completionallviewed = clean_param(@$_POST['completionallviewed'], PARAM_INT);
+    $flashcard->completionallviewed = optional_param('completionallviewed', 0, PARAM_INT);
 
     $newid = $DB->insert_record('flashcard', $flashcard);
 
@@ -169,7 +175,7 @@ function flashcard_update_instance($flashcard) {
 
     // weird hack
     // Quickform fails getting thios value in $data.
-    $flashcard->completionallviewed = clean_param(@$_POST['completionallviewed'], PARAM_INT);
+    $flashcard->completionallviewed = optional_param('completionallviewed', 0, PARAM_INT);
 
     $return = $DB->update_record('flashcard', $flashcard);
 
@@ -584,8 +590,8 @@ function flashcard_extend_settings_navigation(settings_navigation $settingsnav, 
         $flashcard = $DB->get_record('flashcard', ['id' => $settingsnav->get_page()->cm->instance]);
         if (($flashcard->questionsmediatype == FLASHCARD_MEDIA_TEXT) &&
                 ($flashcard->answersmediatype == FLASHCARD_MEDIA_TEXT)) {
-            $params = ['what' => 'import', 'view' => 'manage', 'id' => $settingsnav->get_page()->cm->id];
-            $reportlink = new moodle_url("/mod/flashcard/view.php", $params);
+            $params = ['id' => $settingsnav->get_page()->cm->id];
+            $reportlink = new moodle_url("/mod/flashcard/import.php", $params);
             $flashcardnode->add(get_string('import', 'flashcard'), $reportlink, navigation_node::TYPE_SETTING);
         }
     }

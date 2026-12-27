@@ -23,6 +23,10 @@
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 // Capabilities.
 $string['addone'] = 'Ajouter une question';
 $string['addthree'] = 'Ajouter trois questions';
@@ -59,6 +63,7 @@ $string['completiondetail:allgood'] = 'Les étudiants doivent migrer toutes les 
 $string['completiondetail:allviewed'] = 'Les étudiants doivent voir au moins une fois toutes les cartes';
 $string['completiondiscussionshelp'] = 'requiring that all cards are viewed at least once';
 $string['confirm'] = 'Confirmer&nbsp;:&ensp;';
+$string['confirmdeletecards'] = 'Vous allez supprimer définitivement {$a} carte(s), avec leurs fichiers et la progression des étudiants sur ces cartes. Voulez-vous continuer ?';
 $string['counters'] = 'Compteurs';
 $string['crontask'] = 'Erosion des révisions';
 $string['customisationfiles'] = 'Fichiers de personnalisation des cartes';
@@ -279,20 +284,3 @@ $string['userdecks'] = 'Paquets des utilisateurs';
 $string['userdecksummary'] = 'Jeu {$a->deckid}: {$a->count} cartes {$a->cardcount} hits en tout sur le jeu)';
 $string['video'] = 'Vidéo';
 $string['viewed'] = 'Affichages';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

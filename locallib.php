@@ -17,11 +17,16 @@
 /**
  * internal library of functions and constants for module flashcard
  * @package mod_flashcard
- * @category mod
  * @author Gustav Delius
  * @author Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 define('FLASHCARD_MEDIA_TEXT', 0);
 define('FLASHCARD_MEDIA_IMAGE', 1);
@@ -373,17 +378,17 @@ function flashcard_delete_attached_files(&$cm, &$flashcard, $card) {
         case FLASHCARD_MEDIA_TEXT:
             break;
         case FLASHCARD_MEDIA_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionsoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionsoundfile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionimagefile', $card->id);
             break;
         case FLASHCARD_MEDIA_VIDEO:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionvideofile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionvideofile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE_AND_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionimagefile', $card->id);
-            $fs->delete_area_files($context->id, 'flashcard', 'questionsoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionsoundfile', $card->id);
             break;
     }
 
@@ -391,17 +396,17 @@ function flashcard_delete_attached_files(&$cm, &$flashcard, $card) {
         case FLASHCARD_MEDIA_TEXT:
             break;
         case FLASHCARD_MEDIA_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'answersoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answersoundfile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE:
-            $fs->delete_area_files($context->id, 'flashcard', 'answerimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answerimagefile', $card->id);
             break;
         case FLASHCARD_MEDIA_VIDEO:
-            $fs->delete_area_files($context->id, 'flashcard', 'answervideofile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answervideofile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE_AND_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'answersoundfile', $card->id);
-            $fs->delete_area_files($context->id, 'flashcard', 'answerimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answersoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answerimagefile', $card->id);
             break;
     }
 }

@@ -44,6 +44,8 @@
 
 .flashcard-question {
     background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
     border-style: dashed;
     display: table-cell;
     height: 400px;
@@ -64,6 +66,8 @@
 
 .flashcard-answer {
     background-position: 50% 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
     border-style: dashed;
     display: table-cell;
     height: 400px;

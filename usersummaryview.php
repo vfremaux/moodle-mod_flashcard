@@ -24,12 +24,20 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  * @version Moodle 2.0
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+require_capability('mod/flashcard:manage', $context);
 
 echo $out; // Deffered header.
 
 // Small controller here...
 if ($action == 'reset') {
+    require_sesskey();
     $userid = required_param('userid', PARAM_INT);
     $DB->delete_records('flashcard_card', ['flashcardid' => $flashcard->id, 'userid' => $userid]);
 

@@ -18,6 +18,10 @@ declare(strict_types=1);
 
 namespace mod_flashcard\completion;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 use core_completion\activity_custom_completion;
 use moodle_exception;
 
