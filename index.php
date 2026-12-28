@@ -21,6 +21,7 @@
  * @author Gustav Delius
  * @author Valery Fremaux
  * @author Tomasz Muras
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 
@@ -92,13 +93,13 @@ foreach ($flashcards as $flashcard) {
     $instanceurl = new moodle_url('/mod/flashcard/view.php', ['id' => $flashcard->coursemodule]);
     if (!$flashcard->visible) {
         // Show dimmed if the mod is hidden.
-        $link = '<a class="dimmed" href="'.$instanceuel.'">'.$flashcard->name.'</a>';
+        $link = '<a class="dimmed" href="'.$instanceurl.'">'.$flashcard->name.'</a>';
     } else {
         // Show normal if the mod is visible.
         $link = '<a href="'.$instanceurl.'">'.$flashcard->name.'</a>';
     }
 
-    if ($course->format == 'weeks' or $course->format == 'topics') {
+    if ($course->format == 'weeks' || $course->format == 'topics') {
         $table->data[] = [$flashcard->section, $link];
     } else {
         $table->data[] = [$link];
@@ -112,4 +113,3 @@ echo html_writer::table($table);
 // Finish the page.
 
 echo $OUTPUT->footer($course);
-

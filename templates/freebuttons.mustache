@@ -15,45 +15,49 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template mod_flashcard/finished
+    @template mod_flashcard/freebuttons
 
     Classes required for JS:
-    * no classes
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * subquestionscount - number of cards
+    * courseurl - url of the course
+
+    Example context (json):
+    {"subquestionscount": 12, "courseurl": "https://example.com/course/view.php?id=2"}
 }}
 <!-- mod_flashcard/freebuttons -->
-    <tr>
-        <td width="200px">
-            <p>{{#str}}cardsremaining, mod_flashcard{{/str}}: <span id="remain">{{subquestionscount}}</span></p>
-        </td>
-    </tr>
+<div class="flashcard-freebuttons">
+    <div class="flashcard-freebutton">
+        <p>{{#str}}cardsremaining, mod_flashcard{{/str}}: <span id="remain">{{subquestionscount}}</span></p>
+    </div>
 
-    <tr>
-        <td width="200px">
-            <input id="next" class="btn btn-primary" type="button" value="{{#str}}next, mod_flashcard{{/str}}" onclick="javascript:next_card()" />
-        </td>
-    </tr>
+    <div class="flashcard-freebutton">
+        <input id="next" class="btn btn-primary" type="button"
+            value="{{#str}}next, mod_flashcard{{/str}}" onclick="javascript:next_card()">
+    </div>
 
-    <tr>
-        <td width="200px">
-            <input id="previous" class="btn btn-primary" type="button" value="{{#str}}previous, mod_flashcard{{/str}}" onclick="javascript:previous_card()" />
-        </td>
-    </tr>
+    <div class="flashcard-freebutton">
+        <input id="previous" class="btn btn-primary" type="button"
+            value="{{#str}}previous, mod_flashcard{{/str}}" onclick="javascript:previous_card()">
+    </div>
 
-    <tr>
-        <td width="200px">
-            <input id="remove" class="btn btn-primary" type="button" value="{{#str}}removecard, mod_flashcard{{/str}}" onclick="javascript:remove_card()" />
-        </td>
-    </tr>
+    <div class="flashcard-freebutton">
+        <input id="remove" class="btn btn-primary" type="button"
+            value="{{#str}}removecard, mod_flashcard{{/str}}" onclick="javascript:remove_card()">
+    </div>
 
-    <tr>
-        <td width="200px">
-            <input class="btn btn-primary" type="button" value="{{#str}}reset, mod_flashcard{{/str}}" onclick="javascript:location.reload()" />
-        </td>
-    </tr>
+    <div class="flashcard-freebutton">
+        <input class="btn btn-primary" type="button"
+            value="{{#str}}reset, mod_flashcard{{/str}}" onclick="javascript:location.reload()">
+    </div>
 
-    <tr>
-        <td width="200px" align="center" colspan="2">
-            <br/><a class="btn btn-secondary" href="{{{courseurl}}}">{{#str}}backtocourse, mod_flashcard{{/str}}</a>
-        </td>
-    </tr>
+    <div class="flashcard-freebutton flashcard-backlink">
+        <a class="btn btn-secondary" href="{{{courseurl}}}">{{#str}}backtocourse, mod_flashcard{{/str}}</a>
+    </div>
+</div>
 <!-- /mod_flashcard/freebuttons -->

@@ -18,9 +18,9 @@
  * This view provides a way for editing questions
  *
  * @package mod_flashcard
- * @category mod
  * @author Gustav Delius
- * @contributors Valery Fremaux
+ * @author Valery Fremaux
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 
@@ -64,7 +64,7 @@ if ($data = $mform->get_data()) {
         $akeys = preg_grep('/^a/', $keys);   // Filter out only the assigned updating.
 
         $params = ['flashcardid' => $flashcard->id];
-        // Fixes PostGreSQL behaviour. https://github.com/vfremaux/moodle-mod_flashcard/issues/14#issuecomment-527197394
+        // Fixes PostGreSQL behaviour (see https://github.com/vfremaux/moodle-mod_flashcard/issues/14#issuecomment-527197394).
         $deckusers = $DB->get_records('flashcard_card', $params, 'userid', 'DISTINCT userid, userid');
 
         foreach ($qkeys as $qkey) {
@@ -214,7 +214,7 @@ if ($data = $mform->get_data()) {
             }
         }
         if (!$DB->update_record('flashcard_deckdata', $card)) {
-            print_error('errorupdatecard', 'flashcard');
+            throw new moodle_exception('errorupdatecard', 'flashcard');
         }
     }
 
@@ -237,4 +237,3 @@ if ($cardid) {
 echo '<div id="flashcard-card-form">';
 $mform->display();
 echo '</div>';
-

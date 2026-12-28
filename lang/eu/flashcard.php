@@ -18,7 +18,6 @@
  * Strings for component 'flashcard', language 'eu'
  *
  * @package     mod_flashcard
- * @category    mod
  * @copyright   Valery Fremaux, Tomasz Muras
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -49,4 +48,3 @@ $string['reset'] = 'Jokoa berriz abiatu';
 $string['stylesheet'] = 'Estilo-orria gora kargatu';
 $string['summary'] = 'Karta-jokoaren deskribapena';
 $string['undefinedquestionset'] = 'Karta-joko honetarako ez da galderarik zehaztu';
-

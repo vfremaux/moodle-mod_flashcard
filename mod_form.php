@@ -20,8 +20,8 @@
  * @package mod_flashcard
  * @author Gustav Delius
  * @author Valery Fremaux for Moodle 2
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
- * @version Moodle 2.0
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -29,6 +29,7 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/course/moodleform_mod.php');
 require_once($CFG->libdir.'/questionlib.php');
@@ -36,11 +37,19 @@ require_once($CFG->dirroot.'/mod/flashcard/locallib.php');
 
 /**
  * overrides moodleform for flashcard setup
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class mod_flashcard_mod_form extends moodleform_mod {
 
+    /** @var array the files currently in use */
     public $currentfiles = [];
 
+    /**
+     * Form definition.
+     *
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     */
     public function definition() {
         global $CFG, $COURSE, $DB;
 
@@ -74,6 +83,12 @@ class mod_flashcard_mod_form extends moodleform_mod {
         } else {
             if (function_exists('question_has_capability_on')) {
 
+                /**
+                 * Filters the questions the user is allowed to use.
+                 *
+                 * @param object $a a question
+                 * @return bool
+                 */
                 function drop_questions($a) {
                     global $DB;
 
@@ -225,7 +240,6 @@ class mod_flashcard_mod_form extends moodleform_mod {
             'accepted_types' => ['.jpg', '.png', '.gif'],
         ];
 
-        $maxbytes = 100000;
         $label = get_string('cardfront', 'flashcard');
         $mform->addElement('filepicker', 'custombackfileid', $label, null, $customcardoptions);
         $mform->setAdvanced('custombackfileid');
@@ -269,12 +283,17 @@ class mod_flashcard_mod_form extends moodleform_mod {
         $mform->addGroup($group, 'completionallviewedgroup', $label, [' '], false);
         $mform->disabledIf('completionallviewedgroup', 'completionallgoodenabled', 'checked');
 
-        // $group = array();
         $label = get_string('completionallgoodenabled', 'flashcard');
         $mform->addElement('checkbox', 'completionallgoodenabled', '', $label);
         return ['completionallviewedgroup', 'completionallgoodenabled'];
     }
 
+    /**
+     * Tells if a custom completion rule is enabled.
+     *
+     * @param array $data
+     * @return bool
+     */
     public function completion_rule_enabled($data) {
         return (!empty($data['completionallviewedenabled']) && $data['completionallviewed'] != 0) ||
             (!empty($data['completionallgoodenabled']));
@@ -293,9 +312,13 @@ class mod_flashcard_mod_form extends moodleform_mod {
          * numbers to be 1, this will not apply unless checkbox is ticked.
          */
         $defaultvalues['completionallviewedenabled'] = !empty($defaultvalues['completionallviewed']) ? 1 : 0;
-        // $defaultvalues['completionallgoodenabled'] = !empty($defaultvalues['completionallgoodenabled']) ? 1 : 0;
     }
 
+    /**
+     * Prepares the draft areas of the customisation files and the default styles.
+     *
+     * @param object $data
+     */
     public function set_data($data) {
         global $CFG;
 
@@ -306,32 +329,26 @@ class mod_flashcard_mod_form extends moodleform_mod {
             $options = ['subdirs' => 0, 'maxbytes' => $maxbytes, 'maxfiles' => 1];
 
             $draftitemid = file_get_submitted_draft_itemid('customfront');
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', 'customfront', 0, $options);
             $data->customfrontfileid = $draftitemid;
 
             $draftitemid = file_get_submitted_draft_itemid('customback');
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', 'customback', 0, $options);
             $data->custombackfileid = $draftitemid;
 
             $draftitemid = file_get_submitted_draft_itemid('customempty');
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', 'customempty', 0, $options);
             $data->customemptyfileid = $draftitemid;
 
             $draftitemid = file_get_submitted_draft_itemid('customreview');
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', 'customreview', 0, $options);
             $data->customreviewfileid = $draftitemid;
 
             $draftitemid = file_get_submitted_draft_itemid('customreview');
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', 'customreviewed', 0, $options);
             $data->customreviewedfileid = $draftitemid;
 
             $draftitemid = file_get_submitted_draft_itemid('customreviewempty');
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', 'customreviewempty', 0, $options);
             $data->customreviewemptyfileid = $draftitemid;
         }
@@ -352,6 +369,7 @@ class mod_flashcard_mod_form extends moodleform_mod {
 
     /**
      * Get data override to process completion.
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
      */
     public function get_data() {
         $data = parent::get_data();

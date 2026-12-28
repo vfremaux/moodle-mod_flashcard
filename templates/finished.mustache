@@ -18,13 +18,22 @@
     @template mod_flashcard/finished
 
     Classes required for JS:
-    * no classes
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * none - no variables
+
+    Example context (json):
+    {}
 }}
 <!-- mod_flashcard/finished -->
 <div id="finished" style="display: none;" class="finished">
-    <table width="100%" height="100%">
+    <table class="flashcard-fullsize">
         <tr>
-            <td align="center" valign="middle" class="emptyset">
+            <td class="emptyset flashcard-content">
                 {{#str}}emptyset, mod_flashcard{{/str}}
             </td>
         </tr>

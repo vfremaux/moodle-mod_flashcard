@@ -90,7 +90,7 @@ $params = [$flashcard->id, $USER->id, $deck];
 if (!empty($inparams)) {
     foreach ($inparams as $p) {
         if (empty($p)) {
-            // Fixes PostGreSQL behaviour. https://github.com/vfremaux/moodle-mod_flashcard/issues/14#issuecomment-527197394
+            // Fixes PostGreSQL behaviour (see https://github.com/vfremaux/moodle-mod_flashcard/issues/14#issuecomment-527197394).
             $p = 0;
         }
         $params[] = $p;

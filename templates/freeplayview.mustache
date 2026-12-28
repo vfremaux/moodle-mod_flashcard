@@ -1,49 +1,93 @@
+{{!
+    This file is part of The Flashcard Module
 
-<!-- /mod_flashcard/freeplayview -->
-<table class="flashcard_board" width="100%">
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_flashcard/freeplayview
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * subquestions - the cards, with i, divid, divstyle, qimageurl, questioncontent, aimageurl and answercontent
+    * finishtable - html of the finished message
+    * freebuttons - html of the action buttons
+
+    Example context (json):
+    {
+        "subquestions": [
+            {
+                "i": 0,
+                "divid": "f0",
+                "divstyle": "display:table-cell",
+                "qimageurl": "https://example.com/back.png",
+                "questioncontent": "Question",
+                "aimageurl": "https://example.com/front.png",
+                "answercontent": "Answer"
+            }
+        ],
+        "finishtable": "<div>Finished</div>",
+        "freebuttons": "<div>Buttons</div>"
+    }
+}}
+<!-- mod_flashcard/freeplayview -->
+<table class="flashcard_board flashcard-fullwidth">
     <tr>
-        <td rowspan="6">
-
+        <td>
             {{#subquestions}}
-            <center>
-            <div id="{{divid}}"
-                class="flashcard-question"
-                style="{{{divstyle}}};background-image:url({{{qimageurl}}})"
-                onclick="javascript:clicked('f', '{{i}}')">
-
-                <table width="100%" height="100%">
-                    <tr>
-                        <td align="center" valign="center">
-                            {{{questioncontent}}}
-                        </td>
-                    </tr>
-                </table>
+            <div class="flashcard-center">
+                <div id="{{divid}}"
+                    class="flashcard-question"
+                    style="{{{divstyle}}};background-image:url({{{qimageurl}}})"
+                    onclick="javascript:clicked('f', '{{i}}')">
+                    <table class="flashcard-fullsize">
+                        <tr>
+                            <td class="flashcard-content">
+                                {{{questioncontent}}}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
             </div>
-            </center>
-            <center>
 
-            <div id="b{{i}}"
-                class="flashcard-answer"
-                style="display:none;background-image:url('{{{aimageurl}}}')"
-               onclick="javascript:clicked('b', '{{i}}')">
-                <table width="100%" height="100%">
-                    <tr>
-                        <td align="center" valign="center">
-                            {{{answercontent}}}
-                        </td>
-                    </tr>
-                </table>
+            <div class="flashcard-center">
+                <div id="b{{i}}"
+                    class="flashcard-answer"
+                    style="display:none;background-image:url('{{{aimageurl}}}')"
+                    onclick="javascript:clicked('b', '{{i}}')">
+                    <table class="flashcard-fullsize">
+                        <tr>
+                            <td class="flashcard-content">
+                                {{{answercontent}}}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
             </div>
-            </center>
             {{/subquestions}}
 
-            <center>
+            <div class="flashcard-center">
                 {{{finishtable}}}
-            </center>
+            </div>
+        </td>
+        <td>
+            {{{freebuttons}}}
         </td>
     </tr>
-
-    {{{freebuttons}}}
-
 </table>
 <!-- /mod_flashcard/freeplayview -->

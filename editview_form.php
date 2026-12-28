@@ -18,8 +18,8 @@
  * A form to edit one card or adding one or three cards
  *
  * @package     mod_flashcard
- * @category    mod
  * @author      Valery Fremaux (valery.fremaux@gmail.com) http://www.mylearningfactory.com
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 
@@ -28,11 +28,20 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Form to edit one card, or to add one or three cards.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class CardEdit_Form extends moodleform {
 
+    /**
+     * Form definition.
+     */
     public function definition() {
 
         $mform = $this->_form;
@@ -165,7 +174,7 @@ class CardEdit_Form extends moodleform {
                 break;
 
             default:
-                print_error('errorunsupportedformat', 'flashcard');
+                throw new moodle_exception('errorunsupportedformat', 'flashcard');
         }
 
         $fileoptions = ['subdirs' => 0, 'maxbytes' => $COURSE->maxbytes, 'maxfiles' => 1];
@@ -173,19 +182,16 @@ class CardEdit_Form extends moodleform {
         if ($mediatype != FLASHCARD_MEDIA_IMAGE_AND_SOUND) {
             $elmname = $sideprefix.'0';
             $draftitemid = file_get_submitted_draft_itemid($elmname);
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', $filearea, $card->id, $fileoptions);
             $data->$elmname = $draftitemid;
         } else if ($mediatype == FLASHCARD_MEDIA_IMAGE_AND_SOUND) {
             $elmname = $sideprefix.'i0';
             $draftitemid = file_get_submitted_draft_itemid($elmname);
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', $filearea, $card->id, $fileoptions);
             $data->$elmname = $draftitemid;
 
             $elmname = $sideprefix.'s0';
             $draftitemid = file_get_submitted_draft_itemid($elmname);
-            $maxbytes = 100000;
             file_prepare_draft_area($draftitemid, $context->id, 'mod_flashcard', $filearea2, $card->id, $fileoptions);
             $data->$elmname = $draftitemid;
         }

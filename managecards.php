@@ -20,6 +20,7 @@
  * @package mod_flashcard
  * @author Valery Fremaux
  * @author Tomasz Muras
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 

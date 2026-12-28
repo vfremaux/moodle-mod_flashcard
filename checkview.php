@@ -19,8 +19,8 @@
  *
  * @package mod_flashcard
  * @author Gustav Delius
- * @contributors Valery Fremaux
- * @version Moodle 2.0
+ * @author Valery Fremaux
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 

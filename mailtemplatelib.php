@@ -22,13 +22,10 @@
  * module space.
  *
  * @package mod_flashcard
- * @category third-party libs
  * @author Valery Fremaux (France) (valery@valeisti.fr)
- * @date 2008/03/03
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
-
-defined('MOODLE_INTERNAL') || die();
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore

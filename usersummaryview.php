@@ -18,11 +18,9 @@
  * This view provides a summary for the teacher
  *
  * @package mod_flashcard
- * @category mod
  * @author Valery Fremaux, Gustav Delius, Tomasz Muras
- * @contributors
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
- * @version Moodle 2.0
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -92,4 +90,3 @@ if (!empty($courseusers)) {
     echo $OUTPUT->box(get_string('nousers', 'flashcard'));
     echo '</center>';
 }
-

@@ -28,12 +28,15 @@ namespace mod_flashcard;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 use Stdclass;
 use Exception;
 
 /**
  * Base controller for all controllers.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class base_controller {
 
@@ -96,8 +99,6 @@ class base_controller {
      * Processes the command.
      */
     public function process() {
-        global $DB, $USER;
-
         if (!$this->received) {
             throw new Exception("Controller invoked without data.");
         }

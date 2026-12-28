@@ -15,21 +15,32 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Backup structure steps of the flashcard activity.
+ *
  * @package     mod_flashcard
- * @category    mod
  * @author      Tomasz Muras <nexor1984@gmail.com>
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-defined('MOODLE_INTERNAL') || die();
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Defines the complete flashcard structure for backup, with file and id annotations.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class backup_flashcard_activity_structure_step extends backup_activity_structure_step {
 
+    /**
+     * Defines the structure of the backup file.
+     *
+     * @return backup_nested_element
+     */
     protected function define_structure() {
 
         $flashcard = new backup_nested_element('flashcard', ['id'], [

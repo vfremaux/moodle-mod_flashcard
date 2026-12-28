@@ -67,7 +67,7 @@ if ($id) {
     $course = $DB->get_record('course', ['id' => $flashcard->course], '*', MUST_EXIST);
     $cm = get_coursemodule_from_instance('flashcard', $flashcard->id, $course->id, MUST_EXIST);
 }
-// M4
+// Needed since Moodle 4.
 $PAGE->set_cm($cm);
 $PAGE->set_activity_record($flashcard);
 
@@ -283,17 +283,6 @@ if ($course->format == 'page') {
     echo '<center>';
     page_print_page_format_navigation($cm, true);
     echo '</center>';
-} else {
-    /*
-    // Nav principle obsolete in moodle 4
-    if ($COURSE->format != 'singleactivity') {
-        $buttonurl = new moodle_url('/course/view.php', array('id' => $course->id));
-        $label = get_string('backtocourse', 'flashcard');
-        echo '<center>';
-        echo $OUTPUT->single_button($buttonurl, $label, 'post', array('class' => 'flashcard-backtocourse'));
-        echo '</center>';
-    }
-    */
 }
 
 $event->add_record_snapshot('course_modules', $cm);

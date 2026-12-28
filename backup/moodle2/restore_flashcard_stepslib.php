@@ -15,21 +15,33 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Restore structure steps of the flashcard activity.
+ *
  * @package     mod_flashcard
- * @category    mod
  * @author      Tomasz Muras <nexor1984@gmail.com>
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-defined('MOODLE_INTERNAL') || die();
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Defines the structure step that restores one flashcard activity.
+ *
+ * @SuppressWarnings(PHPMD.LongClassName)
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class restore_flashcard_activity_structure_step extends restore_activity_structure_step {
 
+    /**
+     * Defines the paths to process in the backup file.
+     *
+     * @return array
+     */
     protected function define_structure() {
 
         $paths = [];
@@ -44,6 +56,11 @@ class restore_flashcard_activity_structure_step extends restore_activity_structu
         return $this->prepare_activity_structure($paths);
     }
 
+    /**
+     * Restores the flashcard instance.
+     *
+     * @param array|object $data
+     */
     protected function process_flashcard($data) {
         global $DB;
 
@@ -66,6 +83,11 @@ class restore_flashcard_activity_structure_step extends restore_activity_structu
         $this->set_mapping('flashcard', $oldid, $newid, true);
     }
 
+    /**
+     * Restores a card of the set, with its files.
+     *
+     * @param array|object $data
+     */
     protected function process_flashcard_deck($data) {
         global $DB;
 
@@ -88,35 +110,46 @@ class restore_flashcard_activity_structure_step extends restore_activity_structu
         $this->add_related_files('mod_flashcard', 'answervideofile', 'flashcard_deckdata', $oldcontextid, $oldid);
     }
 
+    /**
+     * Restores the position of a card in the decks of a user.
+     *
+     * @param array|object $data
+     */
     protected function process_flashcard_card($data) {
         global $DB;
 
         $data = (object)$data;
 
-        $oldid = $data->id;
         unset($data->id);
 
         $data->flashcardid = $this->get_new_parentid('flashcard');
         $data->userid = $this->get_mappingid('user', $data->userid);
         $data->entryid = $this->get_mappingid('flashcard_deckdata', $data->entryid);
 
-        $newid = $DB->insert_record('flashcard_card', $data);
+        $DB->insert_record('flashcard_card', $data);
     }
 
+    /**
+     * Restores the state of a deck for a user.
+     *
+     * @param array|object $data
+     */
     protected function process_flashcard_deckstate($data) {
         global $DB;
 
         $data = (object)$data;
 
-        $oldid = $data->id;
         unset($data->id);
 
         $data->flashcardid = $this->get_new_parentid('flashcard');
         $data->userid = $this->get_mappingid('user', $data->userid);
 
-        $newid = $DB->insert_record('flashcard_userdeck_state', $data);
+        $DB->insert_record('flashcard_userdeck_state', $data);
     }
 
+    /**
+     * Restores the files that belong to the whole instance.
+     */
     protected function after_execute() {
         $this->add_related_files('mod_flashcard', 'intro', null);
         $this->add_related_files('mod_flashcard', 'customfront', null);

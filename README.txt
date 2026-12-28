@@ -114,3 +114,11 @@ and the reset command moves the right cards.
 Cards can be deleted again from the management page, with their media files. The session key is now required to do it.
 A confirmation is asked before deleting cards.
 Coding style: the header docblock of the PHP files is now followed by a single blank line.
+Coding style: clear the Moodle phpcs and phpmd findings on the whole plugin (headers, docblocks, long lines, unused variables,
+order of the language strings).
+Fix: undefined variables and objects: custom completion rules now use the real user and return a valid completion state, privacy
+deletion for a user, card summary view, question import, user activity outline, link to hidden instances in the index page,
+sound and video autostart and cards counter in the free play view.
+Fix: missing accented letters in the French help texts.
+Coding style: mustache templates now have an example context and valid HTML (obsolete attributes moved to styles.css, free play
+layout without nested table rows).

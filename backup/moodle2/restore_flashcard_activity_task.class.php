@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Restore task of the flashcard activity.
+ *
  * @package     mod_flashcard
- * @category    mod
  * @author      Tomasz Muras <nexor1984@gmail.com>
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,19 +29,36 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/mod/flashcard/backup/moodle2/restore_flashcard_stepslib.php');
 
+/**
+ * Defines the settings, steps and decoding rules to restore a flashcard instance.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class restore_flashcard_activity_task extends restore_activity_task {
 
+    /**
+     * No specific settings for this activity.
+     */
     protected function define_my_settings() {
         assert(1);
     }
 
+    /**
+     * Defines the structure step that reads flashcard.xml.
+     */
     protected function define_my_steps() {
         $this->add_step(new restore_flashcard_activity_structure_step('flashcard_structure', 'flashcard.xml'));
     }
 
+    /**
+     * Defines the contents that must be processed by the link decoder.
+     *
+     * @return array
+     */
     public static function define_decode_contents() {
 
         $contents = [];
@@ -48,6 +67,11 @@ class restore_flashcard_activity_task extends restore_activity_task {
         return $contents;
     }
 
+    /**
+     * Defines the decoding rules for the links to the activity.
+     *
+     * @return array
+     */
     public static function define_decode_rules() {
 
         $rules = [];
@@ -59,6 +83,11 @@ class restore_flashcard_activity_task extends restore_activity_task {
         return $rules;
     }
 
+    /**
+     * Defines the restore rules for the activity logs.
+     *
+     * @return array
+     */
     public static function define_restore_log_rules() {
         $rules = [];
         return $rules;
