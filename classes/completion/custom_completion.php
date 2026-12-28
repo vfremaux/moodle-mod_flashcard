@@ -18,6 +18,11 @@ declare(strict_types=1);
 
 namespace mod_flashcard\completion;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
+
 use core_completion\activity_custom_completion;
 use moodle_exception;
 
@@ -30,6 +35,7 @@ use moodle_exception;
  * @package mod_flashcard
  * @copyright Valery Fremaux <valery.fremaux@gmail.com>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class custom_completion extends activity_custom_completion {
 
@@ -67,7 +73,8 @@ class custom_completion extends activity_custom_completion {
                     c.flashcardid = ? AND
                     c.deck = ?
             ";
-            $result = $DB->count_records_sql($sql, [$userid, $flashcard->id, $flashcard->decks]);
+            $good = $DB->count_records_sql($sql, [$this->userid, $flashcard->id, $flashcard->decks]);
+            $result = ($good == $allcards);
         } else if ($rule == 'completionallviewed') {
             // Allgood superseedes allviewed.
 
@@ -81,10 +88,11 @@ class custom_completion extends activity_custom_completion {
                     c.userid = ? AND
                     c.flashcardid = ?
             ";
-            $result = $DB->count_records_sql($sql, [$userid, $flashcard->id]);
+            $viewed = $DB->count_records_sql($sql, [$this->userid, $flashcard->id]);
+            $result = ($viewed >= min($allcards, $flashcard->completionallviewed));
         }
 
-        return $result;
+        return $result ? COMPLETION_COMPLETE : COMPLETION_INCOMPLETE;
     }
 
     /**

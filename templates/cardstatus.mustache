@@ -15,25 +15,49 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template mod_flashcard/decks
+    @template mod_flashcard/cardstatus
 
     Classes required for JS:
-    * no classes
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * cardset - the decks, with notfirst, hascards, height, icon and clocks (latemark)
+    * resetbutton - html of the reset button
+
+    Example context (json):
+    {
+        "cardset": [
+            {
+                "hascards": true,
+                "height": 9,
+                "icon": "<span>3 cards</span>",
+                "clocks": [{"latemark": "<span>Late</span>"}]
+            },
+            {
+                "notfirst": true,
+                "hascards": false
+            }
+        ],
+        "resetbutton": "<button type='button'>Reset</button>"
+    }
 }}
 <!-- mod_flashcard/cardstatus -->
 <div class="card-status">
-    <table width="100%">
-        <tr valign="bottom">
+    <table class="flashcard-fullwidth">
+        <tr class="flashcard-bottom">
             {{#cardset}}
-            <td width="30%" align="center">
             {{#notfirst}}
             <td>{{#pix}}a/r_breadcrumb{{/pix}}</td>
             {{/notfirst}}
+            <td class="flashcard-deckcell">
                 {{#hascards}}
-                <table>
+                <table class="flashcard-center">
                     <tr>
                         <td>
-                            <div style="padding-bottom: {{height}}px" class="graphdeck" align="top">
+                            <div style="padding-bottom: {{height}}px" class="graphdeck">
                                 {{{icon}}}
                             </div>
                         </td>
@@ -47,7 +71,7 @@
                 </table>
                 {{/hascards}}
                 {{^hascards}}
-                <div height="12px" align="top">
+                <div>
                     {{#pix}}topempty, mod_flashcard{{/pix}}
                 </div>
                 {{/hascards}}

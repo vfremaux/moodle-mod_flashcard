@@ -18,11 +18,35 @@
     @template mod_flashcard/decks
 
     Classes required for JS:
-    * no classes
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * boostrapdivider - number of grid columns of a deck
+    * decks - the decks, with heading, strdeck and deck (html)
+
+    Example context (json):
+    {
+        "boostrapdivider": 6,
+        "decks": [
+            {
+                "heading": "<h2>Difficult cards</h2>",
+                "strdeck": "Remains: 3 card(s)",
+                "deck": "<a href='#'>Play</a>"
+            },
+            {
+                "heading": "<h2>Easy cards</h2>",
+                "strdeck": "Remains: 0 card(s)",
+                "deck": "<span>Empty</span>"
+            }
+        ]
+    }
 }}
 <!-- mod_flashcard/decks -->
-<div class="container-fluid m-b-1 flashcard-decks">
-    <div class="row-fluid">
+<div class="container m-b-1 flashcard-decks">
+    <div class="row">
 
         {{#decks}}
         <div class="col-md-{{boostrapdivider}} span{{boostrapdivider}}">
@@ -30,7 +54,7 @@
             {{{heading}}}
 
             {{{strdeck}}}
-            <br/>
+            <br>
             {{{deck}}}
 
         </div>

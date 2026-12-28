@@ -17,17 +17,31 @@
 /**
  * A form to import textual cards from a csv file
  *
- * @package mod_flashcard
- * @category mod
- * @author Valery Fremaux (valery.fremaux@gmail.com) http://www.mylearningfactory.com
- * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @package     mod_flashcard
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   Valery Fremaux (https://www.mylearningfactory.com)
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
-defined('MOODLE_INTERNAL') || die();
 
+namespace mod_flashcard\forms;
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir.'/formslib.php');
 
-class flashcard_import_form extends moodleform {
+use moodleform;
 
+/**
+ * Import form.
+ */
+class import_form extends moodleform {
+
+    /**
+     * Form definition
+     */
     public function definition() {
 
         $mform =& $this->_form;
@@ -51,7 +65,8 @@ class flashcard_import_form extends moodleform {
         $fieldsepoptions[2] = ';';
         $mform->addElement('select', 'fieldsep', get_string('fieldsep', 'flashcard'), $fieldsepoptions);
 
-        $mform->addElement('textarea', 'import', get_string('imported', 'flashcard'), ['rows' => 20, 'cols' => 60]);
+        $params = ['rows' => 20, 'cols' => 60];
+        $mform->addElement('textarea', 'import', get_string('imported', 'flashcard'), $params);
         $mform->setType('import', PARAM_TEXT);
 
         $mform->addElement('checkbox', 'confirm', get_string('confirm', 'flashcard'), get_string('importadvice', 'flashcard'));

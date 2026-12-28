@@ -18,10 +18,13 @@
  * Strings for component 'flashcard', language 'en'
  *
  * @package     mod_flashcard
- * @category    mod
  * @copyright   Valery Fremaux, Tomasz Muras
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Capabilities.
 $string['addone'] = 'Ajouter une question';
@@ -59,6 +62,7 @@ $string['completiondetail:allgood'] = 'Les étudiants doivent migrer toutes les 
 $string['completiondetail:allviewed'] = 'Les étudiants doivent voir au moins une fois toutes les cartes';
 $string['completiondiscussionshelp'] = 'requiring that all cards are viewed at least once';
 $string['confirm'] = 'Confirmer&nbsp;:&ensp;';
+$string['confirmdeletecards'] = 'Vous allez supprimer définitivement {$a} carte(s), avec leurs fichiers et la progression des étudiants sur ces cartes. Voulez-vous continuer ?';
 $string['counters'] = 'Compteurs';
 $string['crontask'] = 'Erosion des révisions';
 $string['customisationfiles'] = 'Fichiers de personnalisation des cartes';
@@ -127,7 +131,7 @@ $string['freegame_help'] = '
 <p>En mode "usage libre", vous utilisez le jeu de cartes mémorielles librement à votre guise. Tout le jeu de cartes est
 chargé et tiré aléatoirement.</p>
 <p>Vous pouvez vous même enlever une carte du jeu lorsque vous pensez que vous n\'en avez plus besoin. Lorsque vous
-enlevez cette carte, elle ne réapparaîtra pas dans les tirages ultérieurs, `moins que vous ne réinitialisez le paquet.</p>';
+enlevez cette carte, elle ne réapparaîtra pas dans les tirages ultérieurs, à moins que vous ne réinitialisez le paquet.</p>';
 $string['freeplayinstructions'] = 'Trouvez la réponse à la question posée, retournez la carte, et contrôlez votre réponse. Vous pouvez retirer la carte du jeu ou tester d\'autres cartes. Le paquet vous est présenté dans un ordre aléatoire. Révisez tout le paquet si possible en une fois.';
 $string['freeuse'] = 'Entrainement libre';
 $string['frontside'] = 'Dessus de la carte';
@@ -162,7 +166,7 @@ $string['leitnergame'] = 'Usage de Leitner';
 $string['leitnergame_help'] = '
 <p>Mise au point par Sebastian Leitner, ingénieur Allemand, en 1970, cette méthode de travail se base sur la répétition espacée
 des sollicitations de la mémoire pour renforcer l\'engrammage (la profondeur de la trace d\'une information dans le cerveau).</p>
-<p>En mode de Leitner, vous diposez d\'un certain nombre de jeux de cartes placés de gauche `droite par difficulté décroissante.
+<p>En mode de Leitner, vous diposez d\'un certain nombre de jeux de cartes placés de gauche à droite par difficulté décroissante.
 Au début du jeu, toutes les cartes sont placées dans le jeu de gauche (le jeu difficile). Vous parcourez ce jeu et essayez de trouver
 les réponses à chaque carte. Vous indiquez alors au système si vous connaissiez ou ne connaissiez pas la réponse. <br/>
 Si vous "connaissez la réponse", la carte se déplace dans le jeu immédiatement à droite. Dans le cas contraire, la carte restera dans
@@ -195,11 +199,11 @@ dans lequel une correspondance entre deux ensembles doit être mémorisée. Nous
 peuvent être du texte, des images ou du son. </p>
 <p>Ce module propose un "système de Leitner" pour "optimiser" l\'apprentissage des correspondances en favorisant les couples plus
 difficiles. Les couples d\'objets sont d\'abord rangés dans le premier jeu de cartes. Ils sont tous considérés dès le départ comme
-"difficiles" `apprendre. L\'enseignant peut choisir un dispositif d\'apprentissage utilisant 2, 3 ou 4 jeux. On utilisera 4 jeux si
-l\'ensemble de couples `apprendre est important. </p>
+"difficiles" à apprendre. L\'enseignant peut choisir un dispositif d\'apprentissage utilisant 2, 3 ou 4 jeux. On utilisera 4 jeux si
+l\'ensemble de couples à apprendre est important. </p>
 <p>Lorsque l\'apprenant échoue à répondre à une question, il informe le jeu et la carte reste dans le même paquet. S\'il répond juste,
-il l\'indique au système qui passe la carte au jeu suivant, réunissant les cartes moins difficiles `apprendre. Le même procédé est
-appliqué `tous les jeux, jusqu\' à ce que toutes les cartes aient atteint le paquet le plus facile. La table de jeu indique aux
+il l\'indique au système qui passe la carte au jeu suivant, réunissant les cartes moins difficiles à apprendre. Le même procédé est
+appliqué à tous les jeux, jusqu\' à ce que toutes les cartes aient atteint le paquet le plus facile. La table de jeu indique aux
 apprenants quels paquets doivent être révisés. Les paquets plus difficiles seront proposés plus souvent que les paquets plus "simples".
 Les périodes de réactivation des paquets pour une révision sont ajustables. </p>
 <p>Lorsqu\'un apprenant ne vient pas réviser ses paquets de cartes, il est possible de faire remonter ces dernières automatiquement
@@ -263,7 +267,7 @@ $string['sourcequestion_help'] = '
 <p>Il est possible de constituer rapidement un jeu de cartes à partir d\'une question d\'appariement de la banque de questions.
 Pour cela, choisissez ici une question et cochez la case "forcer le rechargement". Les précédentes cartes seront effacées et
 les données des cartes seront récupérées de l\'entrée de questionnaire.
-Attention : modifier par la suite les cartes `partir de l\'éditeur de cartes ne modifie pas la question d\'appariement dans
+Attention : modifier par la suite les cartes à partir de l\'éditeur de cartes ne modifie pas la question d\'appariement dans
 la banque de questions.';
 $string['starttime'] = 'Début de disponibilité ';
 $string['stylesheet'] = 'Téléchargez la feuille de style';
@@ -279,20 +283,3 @@ $string['userdecks'] = 'Paquets des utilisateurs';
 $string['userdecksummary'] = 'Jeu {$a->deckid}: {$a->count} cartes {$a->cardcount} hits en tout sur le jeu)';
 $string['video'] = 'Vidéo';
 $string['viewed'] = 'Affichages';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

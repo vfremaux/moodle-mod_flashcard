@@ -17,11 +17,16 @@
 /**
  * internal library of functions and constants for module flashcard
  * @package mod_flashcard
- * @category mod
  * @author Gustav Delius
  * @author Valery Fremaux
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
-defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 define('FLASHCARD_MEDIA_TEXT', 0);
 define('FLASHCARD_MEDIA_IMAGE', 1);
@@ -67,7 +72,7 @@ function flashcard_get_lastaccessed(&$flashcard, $deck, $userid = 0) {
  * be able to add new subquestions
  * @param reference $flashcard
  * @param int $userid
- * @ues $DB
+ * @uses $DB
  */
 function flashcard_initialize(&$flashcard, $userid) {
     global $DB;
@@ -96,7 +101,7 @@ function flashcard_initialize(&$flashcard, $userid) {
             $card->deck = 1;
             $card->entryid = $subquestion->id;
             if (! $DB->insert_record('flashcard_card', $card)) {
-                print_error('dbcouldnotinsert', 'flashcard');
+                throw new moodle_exception('dbcouldnotinsert', 'flashcard');
             }
         }
     } else {
@@ -134,6 +139,7 @@ function flashcard_import(&$flashcard) {
 
         // Transfer data.
         foreach ($subquestions as $subquestion) {
+            $deckdata = new StdClass();
             $deckdata->flashcardid = $flashcard->id;
             $deckdata->questiontext = $subquestion->questiontext;
             $deckdata->answertext = $subquestion->answertext;
@@ -150,6 +156,8 @@ function flashcard_import(&$flashcard) {
  * @param int $userid
  * @uses $USER
  * @uses $DB
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ * @SuppressWarnings(PHPMD.NPathComplexity)
  */
 function flashcard_get_deck_status(&$flashcard, $userid = 0) {
     global $USER, $DB;
@@ -215,7 +223,7 @@ function flashcard_get_deck_status(&$flashcard, $userid = 0) {
  * @uses $DB
  */
 function flashcard_get_card_status(&$flashcard) {
-    global $DB;
+    global $CFG, $DB;
 
     // Get decks by card.
     if ($CFG->dbtype == 'sqlsrv') {
@@ -276,6 +284,10 @@ function flashcard_get_card_status(&$flashcard) {
 
     $cards = [];
     foreach (array_values($recs) as $rec) {
+        if (!isset($cards[$rec->question])) {
+            $cards[$rec->question] = new StdClass();
+            $cards[$rec->question]->deck = [];
+        }
         if ($rec->deck == 1) {
             $cards[$rec->question]->deck[0] = $rec->amount;
         }
@@ -294,8 +306,8 @@ function flashcard_get_card_status(&$flashcard) {
 }
 
 /**
- * new media renderers cannot be used because not tunable in autoplay
- * @TODO : remove as deprecated. Dewplayer more stable.
+ * New media renderers cannot be used because not tunable in autoplay.
+ * To be removed as deprecated: Dewplayer is more stable.
  */
 function flashcard_mp3_player(&$flashcard, $url, $htmlid) {
     global $CFG;
@@ -322,6 +334,14 @@ function flashcard_mp3_player(&$flashcard, $url, $htmlid) {
 </script>';
 }
 
+/**
+ * Builds the Dewplayer audio player.
+ *
+ * @param object $flashcard
+ * @param string $url the sound file url
+ * @param string $htmlid
+ * @return string
+ */
 function flashcard_mp3_dewplayer(&$flashcard, $url, $htmlid) {
     global $CFG;
 
@@ -342,6 +362,17 @@ function flashcard_mp3_dewplayer(&$flashcard, $url, $htmlid) {
     return $return;
 }
 
+/**
+ * Builds the Flowplayer video player.
+ *
+ * @param object $flashcard
+ * @param string $videofileurl
+ * @param string $videotype the file extension
+ * @param string $htmlname
+ * @param bool $thumb true for a thumbnail sized player
+ * @return string
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+ */
 function flashcard_flowplayer($flashcard, $videofileurl, $videotype, $htmlname, $thumb) {
     global $CFG;
 
@@ -363,6 +394,14 @@ function flashcard_flowplayer($flashcard, $videofileurl, $videotype, $htmlname, 
     return $str;
 }
 
+/**
+ * Deletes the media files of both sides of a card.
+ *
+ * @param object $cm the course module
+ * @param object $flashcard
+ * @param object $card
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ */
 function flashcard_delete_attached_files(&$cm, &$flashcard, $card) {
 
     $fs = get_file_storage();
@@ -373,17 +412,17 @@ function flashcard_delete_attached_files(&$cm, &$flashcard, $card) {
         case FLASHCARD_MEDIA_TEXT:
             break;
         case FLASHCARD_MEDIA_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionsoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionsoundfile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionimagefile', $card->id);
             break;
         case FLASHCARD_MEDIA_VIDEO:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionvideofile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionvideofile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE_AND_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'questionimagefile', $card->id);
-            $fs->delete_area_files($context->id, 'flashcard', 'questionsoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'questionsoundfile', $card->id);
             break;
     }
 
@@ -391,21 +430,27 @@ function flashcard_delete_attached_files(&$cm, &$flashcard, $card) {
         case FLASHCARD_MEDIA_TEXT:
             break;
         case FLASHCARD_MEDIA_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'answersoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answersoundfile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE:
-            $fs->delete_area_files($context->id, 'flashcard', 'answerimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answerimagefile', $card->id);
             break;
         case FLASHCARD_MEDIA_VIDEO:
-            $fs->delete_area_files($context->id, 'flashcard', 'answervideofile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answervideofile', $card->id);
             break;
         case FLASHCARD_MEDIA_IMAGE_AND_SOUND:
-            $fs->delete_area_files($context->id, 'flashcard', 'answersoundfile', $card->id);
-            $fs->delete_area_files($context->id, 'flashcard', 'answerimagefile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answersoundfile', $card->id);
+            $fs->delete_area_files($context->id, 'mod_flashcard', 'answerimagefile', $card->id);
             break;
     }
 }
 
+/**
+ * Stores a customisation image from the draft area, and keeps its file id in the instance.
+ *
+ * @param object $flashcard
+ * @param string $customimage name of the instance field
+ */
 function flashcard_save_draft_customimage(&$flashcard, $customimage) {
     global $USER;
 
@@ -430,6 +475,14 @@ function flashcard_save_draft_customimage(&$flashcard, $customimage) {
     }
 }
 
+/**
+ * Gets the url of a stored file.
+ *
+ * @param int $filerecid
+ * @param bool $asobject if true, returns an object with pathname, filename and url
+ * @return string|object an empty string if the file does not exist.
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 function flashcard_get_file_url($filerecid, $asobject = false) {
     global $CFG;
 

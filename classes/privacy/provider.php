@@ -14,7 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Privacy provider of the flashcard module.
+ *
+ * @package     mod_flashcard
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 namespace mod_flashcard\privacy;
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -25,12 +39,21 @@ use core_privacy\local\request\deletion_criteria;
 use core_privacy\local\request\helper;
 use core_privacy\local\request\writer;
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Describes, exports and deletes the user data stored by the module.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class provider implements \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
 
+    /**
+     * Describes the user data stored by the module.
+     *
+     * @param collection $collection
+     * @return collection
+     */
     public static function get_metadata(collection $collection): collection {
 
         $fields = [
@@ -128,6 +151,11 @@ class provider implements \core_privacy\local\metadata\provider,
         }
     }
 
+    /**
+     * Deletes the data of all users in a context.
+     *
+     * @param \context $context
+     */
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
 
@@ -141,6 +169,11 @@ class provider implements \core_privacy\local\metadata\provider,
         $DB->delete_records('flashcard_userdeck_state', ['flashcardid' => $cm->instance]);
     }
 
+    /**
+     * Deletes the data of a user in several contexts.
+     *
+     * @param approved_contextlist $contextlist
+     */
     public static function delete_data_for_user(approved_contextlist $contextlist) {
         global $DB;
 
@@ -149,7 +182,7 @@ class provider implements \core_privacy\local\metadata\provider,
         }
         $userid = $contextlist->get_user()->id;
         foreach ($contextlist->get_contexts() as $ctx) {
-            $cm = $DB->get_record('course_modules', ['id' => $context->instanceid]);
+            $cm = $DB->get_record('course_modules', ['id' => $ctx->instanceid]);
             $DB->delete_records('flashcard_card', ['flashcardid' => $cm->instance, 'userid' => $userid]);
             $DB->delete_records('flashcard_userdeck_state', ['flashcardid' => $cm->instance, 'userid' => $userid]);
         }

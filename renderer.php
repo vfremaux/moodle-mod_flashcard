@@ -15,24 +15,47 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Master renderer.
+ *
  * @package     mod_flashcard
- * @category    mod
  * @author      Gustav Delius
  * @author      Tomas Muraz
- * @author      Valery Fremaux
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
- *
- * Master renderer
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/repository/lib.php');
 
+/**
+ * Main plugin renderer.
+ *
+ * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+ * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class mod_flashcard_renderer extends plugin_renderer_base {
 
+    /**
+     * Prints a standalone file picker.
+     *
+     * @param string $elname
+     * @param int $value the current value, if any
+     * @param int $contextid
+     * @param string $filearea
+     * @param int $cardid
+     * @param int $maxbytes
+     * @param string|array $acceptedtypes
+     * @return string
+     */
     public function filepicker($elname, $value, $contextid, $filearea, $cardid, $maxbytes, $acceptedtypes = '*') {
-        global $COURSE, $PAGE;
-
         $str = '';
 
         // No existing area info provided - let's use fresh new draft area.
@@ -43,12 +66,6 @@ class mod_flashcard_renderer extends plugin_renderer_base {
             file_prepare_draft_area($draftitemid, $contextid, 'mod_flashcard', $filearea, $cardid, $options);
         } else {
             $draftitemid = file_get_unused_draft_itemid();
-        }
-
-        if ($COURSE->id == SITEID) {
-            $context = context_system::instance();
-        } else {
-            $context = context_course::instance($COURSE->id);
         }
 
         $args = new stdClass();
@@ -63,7 +80,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
 
         $fp = new file_picker($args);
         $options = $fp->options;
-        $options->context = $PAGE->context;
+        $options->context = $this->page->context;
         $str .= $this->output->render($fp);
         $str .= '<input type="hidden" name="'.$elname.'" id="'.$id.'" value="'.$draftitemid.'" class="filepickerhidden"/>';
 
@@ -73,7 +90,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
             'requires' => ['core_filepicker', 'node', 'node-event-simulate'],
         ];
 
-        $PAGE->requires->js_init_call('M.form_filepicker.init', [$fp->options], true, $module);
+        $this->page->requires->js_init_call('M.form_filepicker.init', [$fp->options], true, $module);
 
         $params = [
             'env' => 'filepicker',
@@ -82,8 +99,8 @@ class mod_flashcard_renderer extends plugin_renderer_base {
             'subdirs' => 0,
             'maxbytes' => $options->maxbytes,
             'maxfiles' => 1,
-            'ctx_id' => $PAGE->context->id,
-            'course' => $PAGE->course->id,
+            'ctx_id' => $this->page->context->id,
+            'course' => $this->page->course->id,
             'sesskey' => sesskey(),
         ];
         $nonjsfilepicker = new moodle_url('/repository/draftfiles_manager.php', $params);
@@ -150,6 +167,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
      * @param reference $flashcard the flashcard object
      * @param int $userid the user for which printing status
      * @param object $status a status object to be filled by the function
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
      */
     public function print_deck_status(&$flashcard, $userid, &$status) {
 
@@ -170,24 +188,26 @@ class mod_flashcard_renderer extends plugin_renderer_base {
                 if (empty($flashcard->$delaykey)) {
                     $flashcard->$delaykey = 0;
                 }
-                $timetoreview = round(max(0, ($status->decks[$i]->lastaccess + ($flashcard->$delaykey * HOURSECS) - time()) / DAYSECS));
+                $reviewtime = $status->decks[$i]->lastaccess + ($flashcard->$delaykey * HOURSECS);
+                $timetoreview = round(max(0, ($reviewtime - time()) / DAYSECS));
+                $iconattrs = ['valign' => 'bottom'];
                 $strtimetoreview = get_string('timetoreview', 'flashcard', $timetoreview);
                 for ($j = 0; $j < min($dayslateness, floor($flashcard->$delaykey / 24)); $j++) {
                     $clocktpl = new StdClass;
-                    $clocktpl->latemark = $this->output->pix_icon('clock', $strtimetoreview, 'flashcard', ['valign' => 'bottom']);
+                    $clocktpl->latemark = $this->output->pix_icon('clock', $strtimetoreview, 'flashcard', $iconattrs);
                     $cardsettpl->clocks[] = $clocktpl;
                 }
                 if ($dayslateness < $flashcard->$delaykey / 24) {
                     for (; $j < $flashcard->$delaykey / 24; $j++) {
                         $clocktpl = new StdClass;
-                        $clocktpl->latemark = $this->output->pix_icon('shadowclock', $strtimetoreview, 'flashcard', ['valign' => 'bottom']);
+                        $clocktpl->latemark = $this->output->pix_icon('shadowclock', $strtimetoreview, 'flashcard', $iconattrs);
                         $cardsettpl->clocks[] = $clocktpl;
                     }
                 } else if ($dayslateness > $flashcard->$delaykey / 24) {
                     // Deck 1 has no release limit as cards can stay here as long as not viewed.
                     for ($j = 0; $j < min($dayslateness - floor($flashcard->$delaykey / 24), 4); $j++) {
                         $clocktpl = new StdClass;
-                        $clocktpl->latemark = $this->output->pix_icon('overtime', $strtimetoreview, 'flashcard', ['valign' => 'bottom']);
+                        $clocktpl->latemark = $this->output->pix_icon('overtime', $strtimetoreview, 'flashcard', $iconattrs);
                         $cardsettpl->clocks[] = $clocktpl;
                     }
                 }
@@ -201,7 +221,8 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         $options['view'] = 'summary';
         $options['what'] = 'reset';
         $options['userid'] = $userid;
-        $template->resetbutton = $this->output->single_button(new moodle_url('/mod/flashcard/view.php', $options), get_string('reset'));
+        $reseturl = new moodle_url('/mod/flashcard/view.php', $options);
+        $template->resetbutton = $this->output->single_button($reseturl, get_string('reset'));
 
         return $this->output->render_from_template('mod_flashcard/cardstatus', $template);
     }
@@ -334,6 +355,17 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         return $soundhtml;
     }
 
+    /**
+     * Plays a video card.
+     *
+     * @param object $flashcard
+     * @param string $videofileid the file area and the item id, separated by a slash
+     * @param string $autostart not used by the player
+     * @param string $htmlname
+     * @param bool $thumb true for a thumbnail sized player
+     * @return string
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function play_video(&$flashcard, $videofileid, $autostart = 'false', $htmlname = '', $thumb = false) {
         global $CFG;
 
@@ -369,6 +401,14 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         return $videohtml;
     }
 
+    /**
+     * Gets the url of a customisation file.
+     *
+     * @param object $flashcard
+     * @param string $filearea
+     * @param int $itemid
+     * @return string|null null if there is no custom file.
+     */
     public function print_custom_url(&$flashcard, $filearea, $itemid) {
         global $CFG;
 
@@ -411,7 +451,17 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         return $this->output->render_from_template('mod_flashcard/cardcounts', $template);
     }
 
-    public function playview(&$flashcard, &$cm, &$cards, &$subquestions) {
+    /**
+     * Print the common play view
+     * @param object $flashcard
+     * @param object $cm
+     * @param array $cards
+     * @param array $subquestions
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     */
+    public function playview($flashcard, $cm, $cards, $subquestions) {
         global $DB;
 
         $thisurl = new moodle_url('/mod/flashcard/view.php');
@@ -527,22 +577,38 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Prints result table
+     */
     public function finishtable() {
 
         $template = new StdClass;
         return $this->output->render_from_template('mod_flashcard/finished', $template);
     }
 
-    public function freebuttons(&$subquestions) {
+    /**
+     * Print free action buttons
+     * @param int $subquestionscount
+     */
+    public function freebuttons($subquestionscount) {
         global $COURSE;
 
         $template = new StdClass;
+        $template->subquestionscount = $subquestionscount;
         $template->courseurl = new moodle_url('/course/view.php', ['id' => $COURSE->id]);
 
         return $this->output->render_from_template('mod_flashcard/freebuttons', $template);
     }
 
-    public function check_decks(&$flashcard, &$cm, &$decks) {
+    /**
+     * First load on flascard in session, checks and make the
+     * @param object $flashcard
+     * @param object $cm
+     * @param array $decks
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     */
+    public function check_decks($flashcard, $cm, $decks) {
 
         $template = new StdClass;
 

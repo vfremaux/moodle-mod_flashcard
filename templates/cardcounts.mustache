@@ -15,15 +15,29 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template mod_flashcard/cardscounts
+    @template mod_flashcard/cardcounts
 
     Classes required for JS:
-    * no classes
-}}
-<!-- mod_flashcard/cardscounts -->
-<table width="100%">
+    * none
 
-    <tr valign="middle">
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * width0 - width of the bar of deck 1, in pixels
+    * width1 - width of the bar of deck 2
+    * morethan3decks - true to show deck 3
+    * width3 - width of the bar of deck 3
+    * morethan4decks - true to show deck 4
+    * width4 - width of the bar of deck 4
+
+    Example context (json):
+    {"width0": 12, "width1": 8, "morethan3decks": true, "width3": 5, "morethan4decks": true, "width4": 2}
+}}
+<!-- mod_flashcard/cardcounts -->
+<table class="flashcard-fullwidth">
+
+    <tr class="flashcard-middle">
         <td>
             {{#pix}}topenabled, mod_flashcard{{/pix}} (1)
         </td>
@@ -33,7 +47,7 @@
         </td>
     </tr>
 
-    <tr valign="middle">
+    <tr class="flashcard-middle">
         <td>
             {{#pix}}topenabled, mod_flashcard{{/pix}} (2)
         </td>
@@ -43,7 +57,7 @@
     </tr>
 
     {{#morethan3decks}}
-    <tr valign="middle">
+    <tr class="flashcard-middle">
         <td>
             {{#pix}}topenabled, mod_flashcard{{/pix}} (3)
         </td>
@@ -55,7 +69,7 @@
     {{/morethan3decks}}
 
     {{#morethan4decks}}
-    <tr valign="middle">
+    <tr class="flashcard-middle">
         <td>
             {{#pix}}topenabled, mod_flashcard{{/pix}} (4)
         </td>
@@ -65,4 +79,4 @@
     </tr>
     {{/morethan4decks}}
 </table>
-<!-- /mod_flashcard/cardscounts -->
+<!-- /mod_flashcard/cardcounts -->

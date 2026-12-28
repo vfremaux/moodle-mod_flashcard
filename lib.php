@@ -16,12 +16,20 @@
 
 /**
  * Library of functions and constants for module flashcard
- * @package mod_flashcard
- * @category mod
- * @author Gustav Delius
- * @contributors Valery Fremaux
+ *
+ * @package     mod_flashcard
+ * @author      Gustav Delius
+ * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/lib/ddllib.php');
 require_once($CFG->dirroot.'/mod/flashcard/locallib.php');
@@ -40,6 +48,7 @@ require_once($CFG->dirroot.'/mod/flashcard/mailtemplatelib.php');
  * @uses FEATURE_GRADE_OUTCOMES
  * @param string $feature
  * @return mixed True if yes (some features may use other values)
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
  */
 function flashcard_supports($feature) {
     switch($feature) {
@@ -117,9 +126,9 @@ function flashcard_add_instance($flashcard) {
         flashcard_save_draft_customimage($flashcard, $ci);
     }
 
-    // weird hack
+    // Weird hack.
     // Quickform fails getting thios value in $data.
-    $flashcard->completionallviewed = clean_param(@$_POST['completionallviewed'], PARAM_INT);
+    $flashcard->completionallviewed = optional_param('completionallviewed', 0, PARAM_INT);
 
     $newid = $DB->insert_record('flashcard', $flashcard);
 
@@ -167,9 +176,9 @@ function flashcard_update_instance($flashcard) {
         flashcard_save_draft_customimage($flashcard, $ci);
     }
 
-    // weird hack
+    // Weird hack.
     // Quickform fails getting thios value in $data.
-    $flashcard->completionallviewed = clean_param(@$_POST['completionallviewed'], PARAM_INT);
+    $flashcard->completionallviewed = optional_param('completionallviewed', 0, PARAM_INT);
 
     $return = $DB->update_record('flashcard', $flashcard);
 
@@ -216,13 +225,14 @@ function flashcard_delete_instance($id) {
  * Used for user activity reports.
  * $return->time = the time they did it
  * $return->info = a short text description
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_user_outline($course, $user, $mod, $flashcard) {
     global $DB;
 
     $params = ['userid' => $user->id, 'flashcardid' => $flashcard->id];
     if ($lastaccess = $DB->get_field('flashcard_card', 'MAX(lastaccessed)', $params)) {
-
+        $return = new StdClass();
         $return->time = $lastaccess;
         $return->info = get_string('lastaccessed', 'flashcard');
 
@@ -238,6 +248,7 @@ function flashcard_user_outline($course, $user, $mod, $flashcard) {
  * @param object $user User object
  * @param object $mod the course module object
  * @param object $flashcard the flaschard instance
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_user_complete($course, $user, $mod, $flashcard) {
     global $DB;
@@ -279,6 +290,7 @@ function flashcard_user_complete($course, $user, $mod, $flashcard) {
  * This is used to find out if scale used anywhere
  * @param $scaleid int
  * @return boolean True if the scale is used by any assignment
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_scale_used_anywhere($scaleid) {
     return false;
@@ -292,6 +304,7 @@ function flashcard_scale_used_anywhere($scaleid) {
  * @param bool $isteacher
  * @param int $timestart
  * @uses $CFG
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_print_recent_activity($course, $isteacher, $timestart) {
     return false; // True if anything was printed, otherwise false.
@@ -305,6 +318,7 @@ function flashcard_print_recent_activity($course, $isteacher, $timestart) {
  *    $return->maxgrade = maximum allowed grade;
  *
  *    return $return;
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_grades($flashcardid) {
     return null;
@@ -346,6 +360,7 @@ function flashcard_get_participants($flashcardid) {
  * it has support for grading and scales. Commented code should be
  * modified if necessary. See forum, glossary or journal modules
  * as reference.
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_scale_used($flashcardid, $scaleid) {
 
@@ -372,10 +387,9 @@ function flashcard_scale_used($flashcardid, $scaleid) {
  * @param array $args
  * @param bool $forcedownload
  * @return bool false if file not found, does not return if found - justsend the file
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload) {
-    global $DB;
-
     require_login($course);
 
     if ($context->contextlevel != CONTEXT_MODULE) {
@@ -418,14 +432,14 @@ function flashcard_pluginfile($course, $cm, $context, $filearea, $args, $forcedo
 /**
  * Obtains the automatic completion state for this flashcard
  *
- * @global object
- * @global object
  * @param object $course Course
  * @param object $cm Course-module
  * @param int $userid User ID
  * @param bool $type Type of comparison (or/and; can be used as return value if no conditions)
  * @return bool True if completed, false if not. (If no conditions, then return
  *   value depends on comparison type)
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_get_completion_state($course, $cm, $userid, $type) {
     global $DB;
@@ -493,8 +507,6 @@ function flashcard_get_completion_state($course, $cm, $userid, $type) {
  * This function will remove all posts from the specified forum
  * and clean up any related data.
  *
- * @global object
- * @global object
  * @param $data the data submitted from the reset course.
  * @return array status array
  */
@@ -541,6 +553,7 @@ function flashcard_reset_course_form_definition(&$mform) {
 /**
  * Course reset form defaults.
  * @return array
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_reset_course_form_defaults($course) {
     return ['reset_flashcard_all' => 1];
@@ -568,6 +581,12 @@ function flashcard_dbcleaner_add_keys() {
     return $keys;
 }
 
+/**
+ * Adds the flashcard links to the activity settings navigation.
+ *
+ * @param settings_navigation $settingsnav
+ * @param navigation_node $flashcardnode
+ */
 function flashcard_extend_settings_navigation(settings_navigation $settingsnav, navigation_node $flashcardnode) {
     global $DB;
 
@@ -584,8 +603,8 @@ function flashcard_extend_settings_navigation(settings_navigation $settingsnav, 
         $flashcard = $DB->get_record('flashcard', ['id' => $settingsnav->get_page()->cm->instance]);
         if (($flashcard->questionsmediatype == FLASHCARD_MEDIA_TEXT) &&
                 ($flashcard->answersmediatype == FLASHCARD_MEDIA_TEXT)) {
-            $params = ['what' => 'import', 'view' => 'manage', 'id' => $settingsnav->get_page()->cm->id];
-            $reportlink = new moodle_url("/mod/flashcard/view.php", $params);
+            $params = ['id' => $settingsnav->get_page()->cm->id];
+            $reportlink = new moodle_url("/mod/flashcard/import.php", $params);
             $flashcardnode->add(get_string('import', 'flashcard'), $reportlink, navigation_node::TYPE_SETTING);
         }
     }

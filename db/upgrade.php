@@ -15,13 +15,28 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Upgrade steps of the flashcard module.
+ *
  * @package mod_flashcard
- * @category mod
  * @author Tomasz Muras <nexor1984@gmail.com>
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Upgrades the flashcard module from an older version.
+ *
+ * @param int $oldversion
+ * @return bool
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ * @SuppressWarnings(PHPMD.NPathComplexity)
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+ */
 function xmldb_flashcard_upgrade($oldversion = 0) {
     global $CFG, $DB;
 
@@ -321,7 +336,7 @@ function xmldb_flashcard_upgrade($oldversion = 0) {
     // Version Unconditionnaly play this upgrade script for handling Tomas Muraz version hook reintegration.
     // Code contribution from RemoteLearner. (Logan Reynolds).
     $table = new xmldb_table('flashcard');
-    if (!$dbman->field_exists($table, 'audiostart') and $dbman->field_exists($table, 'flipdeck')) {
+    if (!$dbman->field_exists($table, 'audiostart') && $dbman->field_exists($table, 'flipdeck')) {
 
         // Create remaining columns to bring table structure up to assumed version# 2014051200 from previous author's code.
         $field = new xmldb_field('audiostart');
@@ -398,6 +413,16 @@ function xmldb_flashcard_upgrade($oldversion = 0) {
     return true;
 }
 
+/**
+ * Moves the legacy media files of a card side to the plugin file areas.
+ *
+ * @param string $side 'question' or 'answer'
+ * @param object $card
+ * @param object $flashcard
+ * @param int $contextid
+ * @param file_storage $fs
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ */
 function convert_flashcard_file($side, $card, $flashcard, $contextid, $fs) {
     global $DB;
 
@@ -447,6 +472,17 @@ function convert_flashcard_file($side, $card, $flashcard, $contextid, $fs) {
     $DB->update_record('flashcard_deckdata', $card);
 }
 
+/**
+ * Stores one legacy file in a plugin file area.
+ *
+ * @param string $filename
+ * @param string $filearea
+ * @param object $card
+ * @param object $flashcard
+ * @param int $contextid
+ * @param file_storage $fs
+ * @return object|false the file record, or false if the file is missing.
+ */
 function process_flashcard_file($filename, $filearea, $card, $flashcard, $contextid, $fs) {
     global $CFG;
 
@@ -461,7 +497,6 @@ function process_flashcard_file($filename, $filearea, $card, $flashcard, $contex
         // We do not know yet what to do but probably create a new file from an URL.
         assert(1);
     } else if (preg_match('#moddata/flashcard/(\d+)/(.*)$#', $filename, $matches)) {
-        $dirname = dirname($matches[2]);
         // Force to root in the filearea.
         $filerec->filepath = '/';
         $filerec->filename = basename($matches[2]);
@@ -472,7 +507,6 @@ function process_flashcard_file($filename, $filearea, $card, $flashcard, $contex
         }
     } else {
         // Get parts.
-        $dirname = dirname($filename);
         // Force to root in the filearea.
         $filerec->filepath = '/';
         $filerec->filename = basename($filename);

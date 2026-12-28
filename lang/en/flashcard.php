@@ -15,20 +15,25 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Strings for component 'flashcard', language 'en'
+ * Strings for component 'flashcard'
  *
  * @package     mod_flashcard
- * @copyright   Valery Fremaux, Tomasz Muras
+ * @author      Valery Fremaux, Tomasz Muras
+ * @copyright   Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// Capabilities.
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['addone'] = 'Add a new question';
 $string['addthree'] = 'Add three new questions';
 $string['answer'] = 'Answers';
 $string['answersmediatype'] = 'Media type for answers';
 $string['audiostart'] = 'Start sounds automatically';
 $string['autodowngrade'] = 'Enable autodowngrade';
+$string['autodowngrade_help'] = 'This option enables automatic downgrade of cards. A game is eroded if the learner does not review the game for some time (see times below). Cards that are too old back in the packets more difficult to return the first packet. The erosion rate depends on the setting of various delays for each packet.';
 $string['avgaccess'] = 'Mean ticks per card ';
 $string['backside'] = 'Flash Card Back';
 $string['backtocourse'] = 'Back to course';
@@ -45,15 +50,16 @@ $string['cardsindeck'] = 'Remains : {$a} card(s)';
 $string['cardsread'] = 'Card(s) read: ';
 $string['cardsremaining'] = 'Cards Remaining';
 $string['commands'] = '';
+$string['completionallgoodenabled'] = 'Require all cards are known';
 $string['completionallgoodgroup'] = 'Require all cards are known';
 $string['completionallgoodhelp'] = 'requiring all cards are in last deck to complete';
+$string['completionallviewed'] = 'Requires all cards have ven viewed';
 $string['completionallviewedgroup'] = 'Require viewing all cards';
 $string['completiondetail::allgood'] = 'Student must bring all cards in last deck to complete';
 $string['completiondetail:allviewed'] = 'Student must have viewed all cards once or at least some amount of them (cards):';
 $string['completiondiscussionshelp'] = 'requiring that all cards are viewed at least once';
-$string['completionallgoodenabled'] = 'Require all cards are known';
-$string['completionallviewed'] = 'Requires all cards have ven viewed';
 $string['confirm'] = 'Confirm:';
+$string['confirmdeletecards'] = 'You are about to permanently delete {$a} card(s), with their media files and the progress of the students on them. Do you want to continue?';
 $string['counters'] = 'Counters';
 $string['crontask'] = 'Cron task for flashcard';
 $string['customisationfiles'] = 'Card customisation files';
@@ -66,8 +72,13 @@ $string['deck3_release'] = 'Autodowngrade overtime (deck 3)';
 $string['deck4_delay'] = 'Review triggering delay (deck 4)';
 $string['deck4_release'] = 'Autodowngrade overtime (deck 4)';
 $string['deck_delay'] = 'Review triggering';
+$string['deck_delay_help'] = 'Adjustable time in hours at which the packet is marked to be revised.';
 $string['deck_release'] = 'Autodowngrade';
+$string['deck_release_help'] = 'Time in hours after which the cards go back into the upper deck. Each packet can be set differently.';
 $string['decks'] = 'Decks';
+$string['decks_help'] = 'Allows choosing 2, 3, or 4 decks.
+
+Typically, the Leitner system uses 3 decks. 4 decks will enlarge the memorization cycle so more difficult or larger cardsets can be learned. 2 decks will be convenient for easy sets or small size ensembles.';
 $string['deckstates'] = 'Decks state';
 $string['deleteselected'] = 'Delete selected cards';
 $string['deleteselection'] = 'Delete the selection';
@@ -88,10 +99,15 @@ $string['fieldsep'] = 'Field separator:';
 $string['flashcard:addinstance'] = 'Add a flashcard';
 $string['flashcard:canplayfree'] = 'Play free';
 $string['flashcard:manage'] = 'Manage the cards';
-
 $string['flashcardneedsreview'] = 'Flashcard needs review';
 $string['flipdeck'] = 'Flip answers and questions';
+$string['flipdeck_help'] = 'This option allows invert the cards. If enabled, questions will be written on the cards backside as if they were answers and vice-versa.';
 $string['forcereload'] = 'Force reloading from question';
+$string['forcereload_help'] = 'Force Reloading Cardset
+
+Checking this checkbox will force the cardset to be reloaded with data from the choosen matching question.
+
+All previously recorded user data will be deleted and all accounts will be reset.';
 $string['freegame'] = 'Free play';
 $string['freeplayinstructions'] = 'Consider each card in the deck. If you think you know what the presented term means, click it to flip the card over and check your answer. If you got it right, click "Remove" to remove it from the deck. If you don&apos;t know the answer or are incorrect, go to the next card. When you have gone through all of the cards, review the course materials for information on the terms you don&apos;t know and try those cards again.';
 $string['freeuse'] = 'Free training';
@@ -103,6 +119,20 @@ $string['igotit'] = 'I got it !';
 $string['image'] = 'image';
 $string['imageplussound'] = 'image + sound';
 $string['import'] = 'Import';
+$string['import_help'] = 'You may massively import question/Answer pairs within a flashcard using the
+card bulk import feature. (Import can only be used for Text/Text flashcards.)
+
+You just need to make a file with a list of questions/answers pairs and paste the content of that file in the importer\'s textarea.
+You may decide to encode this file with some kinds of common separators, on Linux or
+Windows systems. The most common may be "one pair by line" files, using \':\' or comma to
+separate questions from answers.
+
+Questions will only comme first, and MUST always have an answer. Empty lines or black lines will be ignored, also those starting with a # or a slash (/).
+
+The importer will make a fast check of the text you want to import. It will reject
+the import if the text sequence is not well formed and tell you how many pairs are wrong in the file.
+
+As successfuly importing will erase all data from the decks but also belonging to participants, a confirmation checkbox needs to be checked in to force the import to be performed.';
 $string['importadvice'] = 'When importing new card set, you will remove all old cardset along with the previous information about user\'s plays';
 $string['imported'] = 'Import:';
 $string['importingcards'] = 'Import cards';
@@ -114,6 +144,11 @@ $string['leitnergame'] = 'Leitner play';
 $string['matchingquestion'] = 'Matching question from question bank';
 $string['maxaccess'] = 'More viewed ticks ';
 $string['mediatypes'] = 'Media type';
+$string['mediatypes_help'] = 'This list defines the type of media used for questions.
+
+* Text: The text entered is literally printed on the cards
+* Image: The text entered is the location of an image file on the server, taken from the course files.
+* Sound: The text entered is the location of a sound file on the server, taken from the course files.';
 $string['mediumeffortcards'] = 'Middle effort set';
 $string['minaccess'] = 'Less viewed ticks ';
 $string['missingimage'] = '{missing image file}';
@@ -122,6 +157,29 @@ $string['missingvid'] = '{missing video file}';
 $string['models'] = 'Gameplay';
 $string['models_help'] = 'Enable or disable gameplay models';
 $string['modulename'] = 'Flash Card Set';
+$string['modulename_help'] = '<p>
+This module provide students a way of fast memoizing list of "things". This is a typical
+indexing exercise, where a map of coupled things should be learned and retained. We say "thing"
+because either key or value could be any related pair of text, images or sounds.
+</p>
+<p>
+This module implements a full Leitner system to mechanically support the memoization process
+of the relationships. The couples to be learned are first attached to a deck of cards. These are
+initially considered as difficult to learn. The teacher can choose a learning curve using 2, 3 or 4 decks.
+4 decks should be used for large set of definitions. When the student fails answering a card, he will
+tell it and let the card stay in the same deck. If he has the correct answer, he will ask for passing the
+card to the second deck, so considered as less difficult to learn. The process is repeated for all decks
+till the last one where card will remain. The decks are triggered so the student knows which he should
+review. Difficult cards will trigger more often thant trivial cards. Trigger delays are adjustable.
+</p>
+<p>
+When a student do not apply for reviewing decks, cards may downgrade automatically to an higher difficulty
+deck.
+</p>
+<p>
+The module allows also a free use of the cards, enabled by module configuration. The module is
+customisable graphically using a teacher defined CSS and image set.
+</p>';
 $string['modulenameplural'] = 'Flash Cards';
 $string['next'] = 'Next card';
 $string['nocards'] = 'No cards defined.';
@@ -129,6 +187,22 @@ $string['noflashcards'] = 'No flashcards in this course.';
 $string['nomorecards'] = 'No more cards. ';
 $string['nosubquestions'] = 'Error: Missing subquestions for this question!';
 $string['notifications'] = 'Notifications';
+$string['notify_review_html_tpl'] = '
+<p>Hi <%%FULLNAME%%></p>
+
+<p>A flashcard activity is requiring your attention. You have some cards to review
+in course <b><%%COURSE%%></b> : </p>
+
+<a href="<%%URL%%>"><%%URL%%></a>
+';
+$string['notify_review_tpl'] = '
+Hi <%%FULLNAME%%>
+
+A flashcard activity is requiring your attention. You have some cards to review
+in course <%%COURSE%%> :
+
+<%%URL%%>
+';
 $string['notinitialized'] = 'This student never used this flashcard.';
 $string['nousers'] = 'No student in this course.';
 $string['num'] = 'N°';
@@ -162,6 +236,11 @@ $string['reviewedback'] = 'Reviewed deck image';
 $string['reviewedempty'] = 'Empty reviewed deck image';
 $string['sound'] = 'sound';
 $string['sourcequestion'] = 'Question to import';
+$string['sourcequestion_help'] = 'Choose a question as a source.
+
+You may quickly setup a flashcard deck from a matching question of the question base. To proceed, choose a question in the list and check the "force reload" checkbox. All previous cards will be deleted and the flashcard will be reloaded with the question data.
+
+Warning : changing cards using card editor WILL NOT change back question content in the question base.';
 $string['starttime'] = 'Start time ';
 $string['stylesheet'] = 'Obtain the stylesheet';
 $string['styling'] = 'Customisation';
@@ -176,87 +255,3 @@ $string['userdecks'] = 'Users\' decks';
 $string['userdecksummary'] = 'Deck {$a->deckid}: {$a->count} cards ({$a->cardcount} hits in total on the deck)';
 $string['video'] = 'Video';
 $string['viewed'] = 'Viewes';
-
-
-
-
-/* Strings for the help section */
-
-$string['modulename_help'] = '<p>
-This module provide students a way of fast memoizing list of "things". This is a typical
-indexing exercise, where a map of coupled things should be learned and retained. We say "thing"
-because either key or value could be any related pair of text, images or sounds.
-</p>
-<p>
-This module implements a full Leitner system to mechanically support the memoization process
-of the relationships. The couples to be learned are first attached to a deck of cards. These are
-initially considered as difficult to learn. The teacher can choose a learning curve using 2, 3 or 4 decks.
-4 decks should be used for large set of definitions. When the student fails answering a card, he will
-tell it and let the card stay in the same deck. If he has the correct answer, he will ask for passing the
-card to the second deck, so considered as less difficult to learn. The process is repeated for all decks
-till the last one where card will remain. The decks are triggered so the student knows which he should
-review. Difficult cards will trigger more often thant trivial cards. Trigger delays are adjustable.
-</p>
-<p>
-When a student do not apply for reviewing decks, cards may downgrade automatically to an higher difficulty
-deck.
-</p>
-<p>
-The module allows also a free use of the cards, enabled by module configuration. The module is
-customisable graphically using a teacher defined CSS and image set.
-</p>';
-
-$string['sourcequestion_help'] = 'Choose a question as a source.
-
-You may quickly setup a flashcard deck from a matching question of the question base. To proceed, choose a question in the list and check the "force reload" checkbox. All previous cards will be deleted and the flashcard will be reloaded with the question data.
-
-Warning : changing cards using card editor WILL NOT change back question content in the question base.';
-$string['forcereload_help'] = 'Force Reloading Cardset
-
-Checking this checkbox will force the cardset to be reloaded with data from the choosen matching question.
-
-All previously recorded user data will be deleted and all accounts will be reset.';
-$string['mediatypes_help'] = 'This list defines the type of media used for questions.
-
-* Text: The text entered is literally printed on the cards
-* Image: The text entered is the location of an image file on the server, taken from the course files.
-* Sound: The text entered is the location of a sound file on the server, taken from the course files.';
-$string['flipdeck_help'] = 'This option allows invert the cards. If enabled, questions will be written on the cards backside as if they were answers and vice-versa.';
-$string['decks_help'] = 'Allows choosing 2, 3, or 4 decks.
-
-Typically, the Leitner system uses 3 decks. 4 decks will enlarge the memorization cycle so more difficult or larger cardsets can be learned. 2 decks will be convenient for easy sets or small size ensembles.';
-$string['autodowngrade_help'] = 'This option enables automatic downgrade of cards. A game is eroded if the learner does not review the game for some time (see times below). Cards that are too old back in the packets more difficult to return the first packet. The erosion rate depends on the setting of various delays for each packet.';
-$string['deck_release_help'] = 'Time in hours after which the cards go back into the upper deck. Each packet can be set differently.';
-$string['deck_delay_help'] = 'Adjustable time in hours at which the packet is marked to be revised.';
-$string['import_help'] = 'You may massively import question/Answer pairs within a flashcard using the
-card bulk import feature. (Import can only be used for Text/Text flashcards.)
-
-You just need to make a file with a list of questions/answers pairs and paste the content of that file in the importer\'s textarea.
-You may decide to encode this file with some kinds of common separators, on Linux or
-Windows systems. The most common may be "one pair by line" files, using \':\' or comma to
-separate questions from answers.
-
-Questions will only comme first, and MUST always have an answer. Empty lines or black lines will be ignored, also those starting with a # or a slash (/).
-
-The importer will make a fast check of the text you want to import. It will reject
-the import if the text sequence is not well formed and tell you how many pairs are wrong in the file.
-
-As successfuly importing will erase all data from the decks but also belonging to participants, a confirmation checkbox needs to be checked in to force the import to be performed.';
-
-$string['notify_review_tpl'] = '
-Hi <%%FULLNAME%%>
-
-A flashcard activity is requiring your attention. You have some cards to review
-in course <%%COURSE%%> :
-
-<%%URL%%>
-';
-
-$string['notify_review_html_tpl'] = '
-<p>Hi <%%FULLNAME%%></p>
-
-<p>A flashcard activity is requiring your attention. You have some cards to review
-in course <b><%%COURSE%%></b> : </p>
-
-<a href="<%%URL%%>"><%%URL%%></a>
-';

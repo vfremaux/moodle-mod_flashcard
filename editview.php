@@ -18,12 +18,17 @@
  * This view provides a way for editing questions
  *
  * @package mod_flashcard
- * @category mod
  * @author Gustav Delius
- * @contributors Valery Fremaux
+ * @author Valery Fremaux
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once($CFG->dirroot.'/mod/flashcard/editview_form.php');
 
@@ -59,7 +64,7 @@ if ($data = $mform->get_data()) {
         $akeys = preg_grep('/^a/', $keys);   // Filter out only the assigned updating.
 
         $params = ['flashcardid' => $flashcard->id];
-        // Fixes PostGreSQL behaviour. https://github.com/vfremaux/moodle-mod_flashcard/issues/14#issuecomment-527197394
+        // Fixes PostGreSQL behaviour (see https://github.com/vfremaux/moodle-mod_flashcard/issues/14#issuecomment-527197394).
         $deckusers = $DB->get_records('flashcard_card', $params, 'userid', 'DISTINCT userid, userid');
 
         foreach ($qkeys as $qkey) {
@@ -72,17 +77,15 @@ if ($data = $mform->get_data()) {
             if (preg_match('/qi?/', $qkey)) {
 
                 // If empty question, do not add.
-                if ($_REQUEST[$qkey] == '') {
+                if (optional_param($qkey, '', PARAM_TEXT) == '') {
                     continue;
                 }
 
                 // Do NOT try to add unfilled cards.
                 // Ugly hack to get back some data lost in form bounce...
-                $data->$qkey = $_REQUEST[$qkey];
-                clean_param($data->$qkey, PARAM_TEXT);
+                $data->$qkey = optional_param($qkey, '', PARAM_TEXT);
                 $akey = preg_replace('/^q/', 'a', $qkey);
-                $data->$akey = $_REQUEST[$akey];
-                clean_param($data->$akey, PARAM_TEXT);
+                $data->$akey = optional_param($akey, '', PARAM_TEXT);
 
                 $card = new StdClass;
                 $card->flashcardid = $flashcard->id;
@@ -211,7 +214,7 @@ if ($data = $mform->get_data()) {
             }
         }
         if (!$DB->update_record('flashcard_deckdata', $card)) {
-            print_error('errorupdatecard', 'flashcard');
+            throw new moodle_exception('errorupdatecard', 'flashcard');
         }
     }
 
@@ -234,4 +237,3 @@ if ($cardid) {
 echo '<div id="flashcard-card-form">';
 $mform->display();
 echo '</div>';
-

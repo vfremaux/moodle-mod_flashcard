@@ -18,12 +18,16 @@
  * This view provides a summary for the teacher
  *
  * @package mod_flashcard
- * @category mod
  * @author Valery Fremaux, Gustav Delius
- * @contributors
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Deffered header.
 echo $out;
@@ -46,4 +50,3 @@ foreach ($cards as $cardquestion => $acard) {
 }
 
 echo html_writer::table($table);
-

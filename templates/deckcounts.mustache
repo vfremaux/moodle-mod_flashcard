@@ -18,11 +18,23 @@
     @template mod_flashcard/deckcounts
 
     Classes required for JS:
-    * no classes
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * minaccess - lowest number of views of a card
+    * maxaccess - highest number of views of a card
+    * avgaccess - average number of views
+    * sumaccess - total number of views
+
+    Example context (json):
+    {"minaccess": 1, "maxaccess": 8, "avgaccess": 3.5, "sumaccess": 42}
 }}
-<!-- /mod_flashcard/deckcounts -->
-<table width="100%">
-    <tr valign="top">
+<!-- mod_flashcard/deckcounts -->
+<table class="flashcard-fullwidth">
+    <tr class="flashcard-top">
         <td class="smalltext">
             <b>{{#str}}minaccess, mod_flashcard{{/str}}</b>:
         </td>
@@ -32,7 +44,7 @@
         </td>
     </tr>
 
-    <tr valign="top">
+    <tr class="flashcard-top">
         <td class="smalltext">
             <b>{{#str}}maxaccess, mod_flashcard{{/str}}</b>:
         </td>
@@ -40,7 +52,7 @@
         <td class="smalltext">{{maxaccess}}</td>
     </tr>
 
-    <tr valign="top">
+    <tr class="flashcard-top">
         <td class="smalltext">
             <b>{{#str}}avgaccess, mod_flashcard{{/str}}</b>:
         </td>
@@ -48,7 +60,7 @@
         <td class="smalltext">{{avgaccess}}</td>
     </tr>
 
-    <tr valign="top">
+    <tr class="flashcard-top">
         <td class="smalltext">
             <b>{{#str}}sumaccess, mod_flashcard{{/str}}</b>:
         </td>

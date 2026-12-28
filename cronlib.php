@@ -17,11 +17,18 @@
 /**
  * Library of functions and constants for module flashcard
  * @package mod_flashcard
- * @category mod
  * @author Gustav Delius
- * @contributors Valery Fremaux
+ * @author Valery Fremaux
+ * @copyright (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/mod/flashcard/lib.php');
 require_once($CFG->dirroot.'/mod/flashcard/locallib.php');
@@ -32,6 +39,9 @@ require_once($CFG->dirroot.'/mod/flashcard/locallib.php');
  * as sending out mail, toggling flags etc ...
  * @uses $CFG
  *
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ * @SuppressWarnings(PHPMD.NPathComplexity)
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
  */
 function flashcard_cron_task() {
     global $CFG, $DB, $SITE;

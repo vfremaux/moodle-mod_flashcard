@@ -23,8 +23,19 @@
  * @copyright  2018 Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_flashcard\task;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
+
+/**
+ * Scheduled task that downgrades the cards and reminds the users.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class cron_task extends \core\task\scheduled_task {
 
     /**

@@ -15,26 +15,51 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Backup task of the flashcard activity.
+ *
  * @package     mod_flashcard
- * @category    mod
  * @author      Tomasz Muras <nexor1984@gmail.com>
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
+ * @copyright   (C) 2026 Valery Fremaux (https://www.activeprolearn.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/mod/flashcard/backup/moodle2/backup_flashcard_stepslib.php');
 
+/**
+ * Defines the settings and steps to back up a flashcard instance.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class backup_flashcard_activity_task extends backup_activity_task {
 
+    /**
+     * No specific settings for this activity.
+     */
     protected function define_my_settings() {
         assert(1);
     }
 
+    /**
+     * Defines the structure step that stores the instance data in flashcard.xml.
+     */
     protected function define_my_steps() {
         $this->add_step(new backup_flashcard_activity_structure_step('flashcard_structure', 'flashcard.xml'));
     }
 
+    /**
+     * Encodes the urls to the activity. Not enabled at the moment.
+     *
+     * @param string $content
+     * @return string the content, unchanged.
+     */
     public static function encode_content_links($content) {
         global $CFG;
 

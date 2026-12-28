@@ -8,3 +8,22 @@ A module providing a memoizing helper activity using Leitner model
 2019011000 : Normailse the flashcard tasks.
 
 2019121100 : Fix the completion rules
+
+2025090200 (X.X.0006) : Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces.
+
+Fix: PHP parse error in classes/playview_controller.php (wrong separator after a case), that broke the play view.
+The answers to the cards are processed again: the controller received no data, and could not find some core classes.
+Failed cards are now set aside until the deck is played again (the page and the controller did not use the same session data),
+and the reset command moves the right cards.
+Cards can be deleted again from the management page, with their media files. The session key is now required to do it.
+A confirmation is asked before deleting cards.
+Coding style: the header docblock of the PHP files is now followed by a single blank line.
+Coding style: clear the Moodle phpcs and phpmd findings on the whole plugin (headers, docblocks, long lines, unused variables,
+order of the language strings).
+Fix: undefined variables and objects: custom completion rules now use the real user and return a valid completion state, privacy
+deletion for a user, card summary view, question import, user activity outline, link to hidden instances in the index page,
+sound and video autostart and cards counter in the free play view.
+Fix: missing accented letters in the French help texts.
+Coding style: mustache templates now have an example context and valid HTML (obsolete attributes moved to styles.css, free play
+layout without nested table rows).

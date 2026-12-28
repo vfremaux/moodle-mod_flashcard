@@ -21,11 +21,18 @@
  * @copyright  2013 Ankit Agarwal
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_flashcard\event;
-defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Event for when a flashcard activity is viewed.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class course_module_edited extends \core\event\course_module_viewed {
 
@@ -38,4 +45,3 @@ class course_module_edited extends \core\event\course_module_viewed {
         $this->data['objecttable'] = 'flashcard';
     }
 }
-

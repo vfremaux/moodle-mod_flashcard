@@ -23,11 +23,16 @@
  */
 
 namespace mod_flashcard\event;
-defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * mod_flashcard course module instance list event class.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class course_module_instance_list_viewed extends \core\event\course_module_instance_list_viewed {
 }
-

@@ -23,10 +23,16 @@
  */
 
 namespace mod_flashcard\event;
-defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Event for when a flashcard activity is viewed.
+ *
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class course_module_freeplayed extends \core\event\course_module_viewed {
 
@@ -39,4 +45,3 @@ class course_module_freeplayed extends \core\event\course_module_viewed {
         $this->data['objecttable'] = 'flashcard';
     }
 }
-
