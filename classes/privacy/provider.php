@@ -127,27 +127,29 @@ class provider implements \core_privacy\local\metadata\provider,
         $user = $contextlist->get_user();
 
         foreach ($contextlist->get_contexts() as $ctx) {
-            $instance = writer::with_context($ctx);
+            if ($ctx->contextlevel != CONTEXT_MODULE) {
+                continue;
+            }
+            if (!$cm = get_coursemodule_from_id('flashcard', $ctx->instanceid)) {
+                continue;
+            }
 
-            $data = new StdClass;
+            $data = new \stdClass();
 
-            $params = ['flashcardid' => $ctx->instanceid,
-                            'userid' => $user->id];
-            $cards = $DB->get_records('flashcard_cards', $params);
+            $params = ['flashcardid' => $cm->instance, 'userid' => $user->id];
+            $cards = $DB->get_records('flashcard_card', $params);
 
             foreach ($cards as $card) {
                 $data->decks[$card->deck][] = $card;
             }
 
-            $params = ['flashcardid' => $ctx->instanceid,
-                            'userid' => $user->id];
-            $cards = $DB->get_records('flashcard_userdeck_state', $params);
+            $states = $DB->get_records('flashcard_userdeck_state', $params);
 
-            foreach ($cards as $state) {
+            foreach ($states as $state) {
                 $data->states[$state->deck][] = $state;
             }
 
-            $instance->export_data(null, $data);
+            writer::with_context($ctx)->export_data([], $data);
         }
     }
 
@@ -235,7 +237,7 @@ class provider implements \core_privacy\local\metadata\provider,
                   {flashcard_card} fc
             WHERE
                 cm.module = m.id AND
-                AND m.name = :modname
+                m.name = :modname AND
                 cm.instance = f.id AND
                 f.id = fc.flashcardid AND
                 cm.id = :contextid
@@ -259,7 +261,7 @@ class provider implements \core_privacy\local\metadata\provider,
                   {flashcard_userdeck_state} fuds
             WHERE
                 cm.module = m.id AND
-                AND m.name = :modname
+                m.name = :modname AND
                 cm.instance = f.id AND
                 f.id = fuds.flashcardid AND
                 cm.id = :contextid

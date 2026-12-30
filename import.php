@@ -153,7 +153,7 @@ if ($data = $mform->get_data()) {
 
 echo $OUTPUT->header();
 
-echo $OUTPUT->heading(get_string('importingcards', 'flashcard') . $OUTPUT->help_icon('import', 'flashcard'));
+echo $OUTPUT->heading(get_string('importingcards', 'flashcard').$OUTPUT->help_icon('import', 'flashcard'));
 
 $formdata = new StdClass;
 $formdata->id = $cm->id;

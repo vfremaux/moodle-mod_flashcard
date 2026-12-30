@@ -27,12 +27,12 @@
     * width0 - width of the bar of deck 1, in pixels
     * width1 - width of the bar of deck 2
     * morethan3decks - true to show deck 3
-    * width3 - width of the bar of deck 3
+    * width2 - width of the bar of deck 3
     * morethan4decks - true to show deck 4
-    * width4 - width of the bar of deck 4
+    * width3 - width of the bar of deck 4
 
     Example context (json):
-    {"width0": 12, "width1": 8, "morethan3decks": true, "width3": 5, "morethan4decks": true, "width4": 2}
+    {"width0": 12, "width1": 8, "morethan3decks": true, "width2": 5, "morethan4decks": true, "width3": 2}
 }}
 <!-- mod_flashcard/cardcounts -->
 <table class="flashcard-fullwidth">
@@ -63,7 +63,7 @@
         </td>
 
         <td>
-            <div class="bar" style="height: 10px; width: {{width3}}px"></div>
+            <div class="bar" style="height: 10px; width: {{width2}}px"></div>
         </td>
     </tr>
     {{/morethan3decks}}
@@ -74,7 +74,7 @@
             {{#pix}}topenabled, mod_flashcard{{/pix}} (4)
         </td>
         <td>
-            <div class="bar" style="height: 10px; width: {{width4}}px"></div>
+            <div class="bar" style="height: 10px; width: {{width3}}px"></div>
         </td>
     </tr>
     {{/morethan4decks}}

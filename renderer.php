@@ -442,9 +442,11 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         $template->width1 = (1 + @$card->deck[1]);
 
         if ($flashcard->decks >= 3) {
+            $template->morethan3decks = true;
             $template->width2 = (1 + @$card->deck[2]);
         }
         if ($flashcard->decks >= 4) {
+            $template->morethan4decks = true;
             $template->width3 = (1 + @$card->deck[3]);
         }
 

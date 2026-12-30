@@ -67,7 +67,7 @@ class CardEdit_Form extends moodleform {
 
         for ($i = 0; $i < $num; $i++) {
             $cardnum = $i + 1;
-            $mform->addElement('header', 'card'.$i, get_string('card', 'flashcard'). ' '.$cardnum);
+            $mform->addElement('header', 'card'.$i, get_string('card', 'flashcard').' '.$cardnum);
             $mform->addElement('html', '<table width=100%">');
             $mform->addElement('html', '<tr><td width="50%">');
 

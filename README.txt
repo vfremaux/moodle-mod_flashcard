@@ -122,3 +122,10 @@ sound and video autostart and cards counter in the free play view.
 Fix: missing accented letters in the French help texts.
 Coding style: mustache templates now have an example context and valid HTML (obsolete attributes moved to styles.css, free play
 layout without nested table rows).
+Fix: titles of the decks in the play view, decks 3 and 4 in the card summary, templates of the review reminder mails, export of the
+user data and search of the users in a context (privacy API), label of the "all cards known" completion rule.
+
+=============== 2025090200 (X.X.0007) :
+
+Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused variables...). No
+functional change.
