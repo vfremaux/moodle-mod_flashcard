@@ -38,7 +38,6 @@ use moodleform;
  * Import form.
  */
 class import_form extends moodleform {
-
     /**
      * Form definition
      */

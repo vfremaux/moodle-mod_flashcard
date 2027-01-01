@@ -44,10 +44,10 @@ use core_privacy\local\request\writer;
  *
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
-class provider implements \core_privacy\local\metadata\provider,
+class provider implements
+    \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
-
     /**
      * Describes the user data stored by the module.
      *
@@ -210,7 +210,6 @@ class provider implements \core_privacy\local\metadata\provider,
             $DB->delete_records('flashcard_card', ['flashcardid' => $cm->instance, 'userid' => $uid]);
             $DB->delete_records('flashcard_userdeck_state', ['flashcardid' => $cm->instance, 'userid' => $uid]);
         }
-
     }
 
     /**
@@ -272,6 +271,5 @@ class provider implements \core_privacy\local\metadata\provider,
             'modname'     => 'flashcard',
         ];
         $userlist->add_from_sql('userid', $sql, $params);
-
     }
 }

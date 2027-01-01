@@ -39,7 +39,6 @@ use Exception;
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class base_controller {
-
     /** @var object $cmd command */
     protected $cmd;
 
@@ -89,7 +88,7 @@ class base_controller {
             $this->received = true;
             return true; // Tells child class we are loaded.
         } else {
-            $this->data = new StdClass;
+            $this->data = new StdClass();
         }
 
         return false; // Tells child class to load it's part.

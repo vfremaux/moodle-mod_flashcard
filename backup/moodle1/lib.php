@@ -34,7 +34,6 @@
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class moodle1_mod_flashcard_handler extends moodle1_mod_handler {
-
     /** @var moodle1_file_manager */
     protected $fileman = null;
 
@@ -57,7 +56,8 @@ class moodle1_mod_flashcard_handler extends moodle1_mod_handler {
     public function get_paths() {
         return [
             new convert_path(
-                'flashcard', '/MOODLE_BACKUP/COURSE/MODULES/MOD/FLASHCARD',
+                'flashcard',
+                '/MOODLE_BACKUP/COURSE/MODULES/MOD/FLASHCARD',
                 [
                     'renamefields' => [
                         'summary' => 'intro',
@@ -73,8 +73,9 @@ class moodle1_mod_flashcard_handler extends moodle1_mod_handler {
                 ]
             ),
             new convert_path(
-                'flashcard_deckdata', '/MOODLE_BACKUP/COURSE/MODULES/MOD/FLASHCARD/DECK/CARD',
-                 [
+                'flashcard_deckdata',
+                '/MOODLE_BACKUP/COURSE/MODULES/MOD/FLASHCARD/DECK/CARD',
+                [
                 ]
             ),
         ];

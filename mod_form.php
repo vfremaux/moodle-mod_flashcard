@@ -41,7 +41,6 @@ require_once($CFG->dirroot.'/mod/flashcard/locallib.php');
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class mod_flashcard_mod_form extends moodleform_mod {
-
     /** @var array the files currently in use */
     public $currentfiles = [];
 

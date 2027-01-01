@@ -36,7 +36,6 @@
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class restore_flashcard_activity_structure_step extends restore_activity_structure_step {
-
     /**
      * Defines the paths to process in the backup file.
      *

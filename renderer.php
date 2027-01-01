@@ -42,7 +42,6 @@ require_once($CFG->dirroot.'/repository/lib.php');
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class mod_flashcard_renderer extends plugin_renderer_base {
-
     /**
      * Prints a standalone file picker.
      *
@@ -174,7 +173,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         $template = new StdClass();
 
         for ($i = 0; $i < $flashcard->decks; $i++) {
-            $cardsettpl = new StdClass;
+            $cardsettpl = new StdClass();
             if ($status->decks[$i]->count) {
                 $cardsettpl->hascards = true;
                 $image = ($status->decks[$i]->reactivate) ? 'topenabled' : 'topdisabled';
@@ -193,20 +192,20 @@ class mod_flashcard_renderer extends plugin_renderer_base {
                 $iconattrs = ['valign' => 'bottom'];
                 $strtimetoreview = get_string('timetoreview', 'flashcard', $timetoreview);
                 for ($j = 0; $j < min($dayslateness, floor($flashcard->$delaykey / 24)); $j++) {
-                    $clocktpl = new StdClass;
+                    $clocktpl = new StdClass();
                     $clocktpl->latemark = $this->output->pix_icon('clock', $strtimetoreview, 'flashcard', $iconattrs);
                     $cardsettpl->clocks[] = $clocktpl;
                 }
                 if ($dayslateness < $flashcard->$delaykey / 24) {
                     for (; $j < $flashcard->$delaykey / 24; $j++) {
-                        $clocktpl = new StdClass;
+                        $clocktpl = new StdClass();
                         $clocktpl->latemark = $this->output->pix_icon('shadowclock', $strtimetoreview, 'flashcard', $iconattrs);
                         $cardsettpl->clocks[] = $clocktpl;
                     }
                 } else if ($dayslateness > $flashcard->$delaykey / 24) {
                     // Deck 1 has no release limit as cards can stay here as long as not viewed.
                     for ($j = 0; $j < min($dayslateness - floor($flashcard->$delaykey / 24), 4); $j++) {
-                        $clocktpl = new StdClass;
+                        $clocktpl = new StdClass();
                         $clocktpl->latemark = $this->output->pix_icon('overtime', $strtimetoreview, 'flashcard', $iconattrs);
                         $cardsettpl->clocks[] = $clocktpl;
                     }
@@ -278,7 +277,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         $cm = get_coursemodule_from_instance('flashcard', $flashcard->id);
         $context = context_module::instance($cm->id);
         $contextid = $context->id;
-        list($filearea, $itemid) = explode('/', $imagefileid);
+        [$filearea, $itemid] = explode('/', $imagefileid);
         $imagefiles = $fs->get_area_files($context->id, 'mod_flashcard', $filearea, $itemid);
 
         if (empty($imagefiles)) {
@@ -317,7 +316,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         $cm = get_coursemodule_from_instance('flashcard', $flashcard->id);
         $context = context_module::instance($cm->id);
         $contextid = $context->id;
-        list($filearea, $itemid) = explode('/', $soundfileid);
+        [$filearea, $itemid] = explode('/', $soundfileid);
         $soundfiles = $fs->get_area_files($context->id, 'mod_flashcard', $filearea, $itemid);
 
         if (empty($soundfiles)) {
@@ -375,7 +374,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         $cm = get_coursemodule_from_instance('flashcard', $flashcard->id);
         $context = context_module::instance($cm->id);
         $contextid = $context->id;
-        list($filearea, $itemid) = explode('/', $videofileid);
+        [$filearea, $itemid] = explode('/', $videofileid);
         $videofiles = $fs->get_area_files($context->id, 'mod_flashcard', $filearea, $itemid);
 
         if (empty($videofiles)) {
@@ -437,7 +436,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
      */
     public function print_cardcounts(&$flashcard, $card) {
 
-        $template = new Stdclass;
+        $template = new Stdclass();
         $template->width0 = (1 + @$card->deck[0]);
         $template->width1 = (1 + @$card->deck[1]);
 
@@ -584,7 +583,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
      */
     public function finishtable() {
 
-        $template = new StdClass;
+        $template = new StdClass();
         return $this->output->render_from_template('mod_flashcard/finished', $template);
     }
 
@@ -595,7 +594,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
     public function freebuttons($subquestionscount) {
         global $COURSE;
 
-        $template = new StdClass;
+        $template = new StdClass();
         $template->subquestionscount = $subquestionscount;
         $template->courseurl = new moodle_url('/course/view.php', ['id' => $COURSE->id]);
 
@@ -612,11 +611,11 @@ class mod_flashcard_renderer extends plugin_renderer_base {
      */
     public function check_decks($flashcard, $cm, $decks) {
 
-        $template = new StdClass;
+        $template = new StdClass();
 
         $template->boostrapdivider = 12 / $flashcard->decks;
 
-        $decktpl = new StdClass;
+        $decktpl = new StdClass();
         $decktpl->header = $this->output->heading(get_string('difficultcards', 'flashcard'));
 
         if (empty($decks->decks[0]->count)) {
@@ -635,7 +634,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         }
         $template->decks[] = $decktpl;
 
-        $decktpl = new StdClass;
+        $decktpl = new StdClass();
         if ($flashcard->decks < 3) {
             $decktpl->header = $this->output->heading(get_string('easycards', 'flashcard'));
         } else {
@@ -660,8 +659,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         $template->decks[] = $decktpl;
 
         if ($flashcard->decks >= 3) {
-
-            $decktpl = new StdClass;
+            $decktpl = new StdClass();
             $decktpl->header = $this->output->heading(get_string('easycards', 'flashcard'));
 
             if (empty($decks->decks[2]->count)) {
@@ -683,8 +681,7 @@ class mod_flashcard_renderer extends plugin_renderer_base {
         }
 
         if ($flashcard->decks >= 4) {
-
-            $decktpl = new StdClass;
+            $decktpl = new StdClass();
             $decktpl->header = $this->output->heading(get_string('trivialcards', 'flashcard'));
 
             if (empty($decks->decks[3]->count)) {

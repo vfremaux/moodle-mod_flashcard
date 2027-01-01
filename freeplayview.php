@@ -71,7 +71,7 @@ var atype = "'.$flashcard->answersmediatype.'";
 
 $autoplay = ($flashcard->audiostart) ? 'true' : 'false';
 
-$template = new StdClass;
+$template = new StdClass();
 
 $i = 0;
 
@@ -83,7 +83,7 @@ if ($flashcard->flipdeck) {
 }
 
 foreach ($subquestions as $subquestion) {
-    $qtpl = new StdClass;
+    $qtpl = new StdClass();
     $qtpl->i = $i;
     $qtpl->divid = "f$i";
     $qtpl->divstyle = ($i > 0) ? 'display:none' : '';

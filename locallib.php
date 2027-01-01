@@ -129,10 +129,9 @@ function flashcard_import(&$flashcard) {
     }
 
     $options = $DB->get_record('question_match', ['question' => $question->id]);
-    list($usql, $params) = $DB->get_in_or_equal(explode(',', $options->subquestions));
+    [$usql, $params] = $DB->get_in_or_equal(explode(',', $options->subquestions));
     $select = "id $usql AND answertext != '' AND questiontext != ''";
     if ($subquestions = $DB->get_records_select('question_match_sub', $select, $params)) {
-
         // Cleanup the flashcard.
         $DB->delete_records('flashcard_card', ['flashcardid' => $flashcard->id]);
         $DB->delete_records('flashcard_deckdata', ['flashcardid' => $flashcard->id]);

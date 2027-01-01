@@ -76,9 +76,7 @@ if ($mform->is_cancelled()) {
 }
 
 if ($data = $mform->get_data()) {
-
     if (!empty($data->confirm)) {
-
         $fieldsep = $fieldseppatterns[$data->fieldsep];
 
         // Filters comments and non significant lines.
@@ -92,7 +90,7 @@ if ($data = $mform->get_data()) {
 
         if (!empty($pairs)) {
             // First integrity check.
-            $report = new StdClass;
+            $report = new StdClass();
             $report->cards = count($pairs);
             $report->badcards = 0;
             $report->goodcards = 0;
@@ -101,8 +99,8 @@ if ($data = $mform->get_data()) {
                 if (strstr($pair, $fieldsep) === false) {
                     $report->badcards++;
                 } else {
-                    $input = new StdClass;
-                    list($input->question, $input->answer) = explode($fieldsep, $pair);
+                    $input = new StdClass();
+                    [$input->question, $input->answer] = explode($fieldsep, $pair);
                     if (empty($input->question) || empty($input->answer)) {
                         $report->badcards++;
                     } else {
@@ -120,7 +118,7 @@ if ($data = $mform->get_data()) {
 
                 // Insert new cards.
                 foreach ($inputs as $input) {
-                    $deckcard = new StdClass;
+                    $deckcard = new StdClass();
                     $deckcard->flashcardid = $flashcard->id;
                     $deckcard->questiontext = $input->question;
                     $deckcard->answertext = $input->answer;
@@ -155,10 +153,8 @@ echo $OUTPUT->header();
 
 echo $OUTPUT->heading(get_string('importingcards', 'flashcard').$OUTPUT->help_icon('import', 'flashcard'));
 
-$formdata = new StdClass;
+$formdata = new StdClass();
 $formdata->id = $cm->id;
 $mform->set_data($formdata);
 $mform->display();
 echo $OUTPUT->footer($COURSE);
-
-

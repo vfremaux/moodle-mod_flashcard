@@ -38,7 +38,6 @@ require_once($CFG->libdir.'/formslib.php');
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class CardEdit_Form extends moodleform {
-
     /**
      * Form definition.
      */

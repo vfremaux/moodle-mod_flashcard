@@ -129,3 +129,8 @@ user data and search of the users in a context (privacy API), label of the "all 
 
 Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused variables...). No
 functional change.
+
+=============== 2025090200 (X.X.0008) :
+
+Coding style: multi-line calls, class braces, control structures and switch cases now follow the PSR12 rules. No
+functional change.

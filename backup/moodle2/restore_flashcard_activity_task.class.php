@@ -39,7 +39,6 @@ require_once($CFG->dirroot.'/mod/flashcard/backup/moodle2/restore_flashcard_step
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class restore_flashcard_activity_task extends restore_activity_task {
-
     /**
      * No specific settings for this activity.
      */

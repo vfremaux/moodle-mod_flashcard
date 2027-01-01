@@ -71,7 +71,7 @@ if (!isset($SESSION->flashcard_consumed)) {
 }
 
 if (!empty($consumed)) {
-    list($usql, $inparams) = $DB->get_in_or_equal($consumed, SQL_PARAMS_QM, 'param0000', false); // Negative IN.
+    [$usql, $inparams] = $DB->get_in_or_equal($consumed, SQL_PARAMS_QM, 'param0000', false); // Negative IN.
     $select = "
         flashcardid = ? AND
         userid = ? AND

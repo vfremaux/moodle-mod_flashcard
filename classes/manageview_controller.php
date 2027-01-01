@@ -50,10 +50,9 @@ class manageview_controller extends base_controller {
         }
 
         switch ($cmd) {
-            case 'delete': {
+            case 'delete':
                 $this->data->items = optional_param_array('items', [], PARAM_INT);
                 break;
-            }
         }
 
         $this->received = true;
@@ -69,11 +68,9 @@ class manageview_controller extends base_controller {
         parent::process();
 
         switch ($this->cmd) {
-
             /* ******************************* Delete a set of records **************************** */
 
-            case 'delete': {
-
+            case 'delete':
                 if (empty($this->data->items)) {
                     // Nothing was selected.
                     break;
@@ -92,7 +89,6 @@ class manageview_controller extends base_controller {
                     $DB->delete_records('flashcard_card', ['entryid' => $card->id]);
                 }
                 break;
-            }
         }
     }
 }

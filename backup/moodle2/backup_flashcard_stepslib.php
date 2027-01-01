@@ -35,7 +35,6 @@
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class backup_flashcard_activity_structure_step extends backup_activity_structure_step {
-
     /**
      * Defines the structure of the backup file.
      *
