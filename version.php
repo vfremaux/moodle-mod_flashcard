@@ -31,14 +31,14 @@ defined('MOODLE_INTERNAL') || die();
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$plugin->version  = 2025090200;  // The current module version (Date: YYYYMMDDXX).
+$plugin->version  = 2025090201;  // The current module version (Date: YYYYMMDDXX).
 $plugin->requires = 2022112801;  // Requires this Moodle version (3.6 and above).
 $plugin->component = 'mod_flashcard'; // Full name of the plugin (used for diagnostics).
-$plugin->release = '4.5.0 (Build 2025090200)';
+$plugin->release = '5.1.0 (Build 2025090201)';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->supported = [403, 405];
+$plugin->supported = [500, 503];
 
 // Non Moodle attributes.
-$plugin->codeincrement = '4.5.0009';
+$plugin->codeincrement = '5.1.0009';
 $plugin->privacy = 'private';
 $plugin->distribution = 'marketplace';
