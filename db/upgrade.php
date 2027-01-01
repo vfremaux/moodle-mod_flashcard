@@ -248,7 +248,7 @@ function xmldb_flashcard_upgrade($oldversion = 0) {
 
     // Then continue upgrade.
 
-    if ($oldversion < 2012040200) {
+    if ($oldversion < 2012040201) {
         // Rename summary into intro and    summaryformat into introformat.
         $table = new xmldb_table('flashcard');
 
@@ -268,10 +268,10 @@ function xmldb_flashcard_upgrade($oldversion = 0) {
         $record->cron = 3600;
         $DB->update_record('modules', $record);
 
-        upgrade_mod_savepoint(true, 2012040200, 'flashcard');
+        upgrade_mod_savepoint(true, 2012040201, 'flashcard');
     }
 
-    if ($oldversion < 2012040201) {
+    if ($oldversion < 2012040202) {
         $table = new xmldb_table('flashcard');
 
         $field = new xmldb_field('audiostart');
@@ -281,7 +281,7 @@ function xmldb_flashcard_upgrade($oldversion = 0) {
             $dbman->add_field($table, $field);
         }
 
-        upgrade_mod_savepoint(true, 2012040201, 'flashcard');
+        upgrade_mod_savepoint(true, 2012040202, 'flashcard');
     }
 
     if ($oldversion < 2013093000) {

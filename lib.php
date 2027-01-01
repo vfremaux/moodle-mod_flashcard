@@ -282,7 +282,7 @@ function flashcard_user_complete($course, $user, $mod, $flashcard) {
  * Checks if scale is being used by any instance of assignment
  *
  * This is used to find out if scale used anywhere
- * @param $scaleid int
+ * @param int $scaleid
  * @return boolean True if the scale is used by any assignment
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
@@ -320,6 +320,7 @@ function flashcard_grades($flashcardid) {
  * for a given instance of flashcard. Must include every user involved
  * in the instance, independent of his role (student, teacher, admin...)
  * See other modules as example.
+ * @param int $flashcardid
  * @uses $DB
  */
 function flashcard_get_participants($flashcardid) {
@@ -508,7 +509,7 @@ function flashcard_get_completion_state($course, $cm, $userid, $type) {
  * This function will remove all posts from the specified forum
  * and clean up any related data.
  *
- * @param $data the data submitted from the reset course.
+ * @param object $data the data submitted from the reset course.
  * @return array status array
  */
 function flashcard_reset_userdata($data) {
