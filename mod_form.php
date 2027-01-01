@@ -300,7 +300,7 @@ class mod_flashcard_mod_form extends moodleform_mod {
 
     /**
      * Preprocess data from form.
-     * @param arrayref &$defaultvalues
+     * @param arrayref $defaultvalues
      */
     public function data_preprocessing(&$defaultvalues) {
         parent::data_preprocessing($defaultvalues);

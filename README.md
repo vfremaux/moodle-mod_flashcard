@@ -35,3 +35,12 @@ variables...). No functional change.
 
 2025090200 (X.X.0008) : Coding style: multi-line calls, class braces, control structures and switch cases now follow the
 PSR12 rules. No functional change.
+
+2025090200 (X.X.0009) : The renderer now lives in classes/output/renderer.php, with the matching namespace, and loads the
+core classes and the plugin library it needs. All its HTML sequences are moved to mustache templates (playview, cardside, cardimage, cardsound, deck, filepicker).
+Fix: size of the question side when only one side is a video, style of the "I got it" button, unclosed tags in the play view,
+missing separators between decks in the users summary. All sounds, mp3 included,
+now use the standard HTML audio player instead of Flash, and follow the automatic start setting when a card side is shown.
+Fix: names of the players and size of the videos in the free play view, image of the cards with image and sound in the management
+page, delays of the decks in the users summary (shifted by one deck), review delay of deck 4 (was counted in seconds).
+Fix: flipped decks in the free play view: the texts were not exchanged, and the media types were exchanged on every other card.

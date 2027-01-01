@@ -9,32 +9,69 @@ for (i = 0; i < maxitems; i++) {
     cards[i] = true;
 }
 
+// Shows a card side, and plays its sound if the activity starts sounds automatically.
+
+function show_side(id) {
+    var side = document.getElementById(id);
+    side.style.display = "table-cell";
+    start_sound(side);
+}
+
+// Hides a card side, and stops its sound.
+
+function hide_side(id) {
+    var side = document.getElementById(id);
+    var sound = side.querySelector('audio');
+    side.style.display = "none";
+    if (sound) {
+        sound.pause();
+    }
+}
+
+function start_sound(side) {
+    var sound = side.querySelector('audio[data-autostart]');
+    var playing;
+    if (!sound) {
+        return;
+    }
+    if (sound.readyState > 0) {
+        sound.currentTime = 0;
+    }
+    playing = sound.play();
+    if (playing) {
+        // The browser may refuse to play before the first user action : the controls remain available.
+        playing.catch(function() {
+            return;
+        });
+    }
+}
+
+// Plays the sound of the side that is visible when the page loads.
+
+function start_first_sound() {
+    var side = document.getElementById('questiondiv') || document.getElementById('f0');
+    if (side) {
+        start_sound(side);
+    }
+}
+
 function clicked(type, item) {
-    obj = document.getElementById(type + item);
-    obj.style.display = "none";
+    hide_side(type + item);
     if (type === 'f') {
         oldtype = 'b';
     } else {
         oldtype = 'f';
     }
 
-    document.getElementById(oldtype + item).style.display = "table-cell";
+    show_side(oldtype + item);
 
     if (type === 'f') {
-        if (atype > 2) {
-            qtobj = document.getElementById('bell_b' + item + '_player');
-            qtobj.SetControllerVisible(true);
-        }
         if (atype === 4) {
             api = flowplayer(1);
             api.play();
         }
     }
     if (type === 'b') {
-        if (qtype === 2 || atype === 3) {
-            qtobj = document.getElementById('bell_f' + item + '_player');
-            qtobj.SetControllerVisible(true);
-        }
         if (qtype === 4) {
             api = flowplayer();
             api.play();
@@ -45,8 +82,8 @@ function clicked(type, item) {
 // Free play only.
 
 function next_card() {
-    document.getElementById('f' + currentitem).style.display = "none";
-    document.getElementById('b' + currentitem).style.display = "none";
+    hide_side('f' + currentitem);
+    hide_side('b' + currentitem);
     do {
         currentitem++;
         if (currentitem >= maxitems) {
@@ -54,35 +91,27 @@ function next_card() {
         }
     } while (cards[currentitem] !== true);
 
-    document.getElementById('f' + currentitem).style.display = "table-cell";
-    qtobj = document.getElementById('bell_f' + currentitem + '_player');
-    if (qtobj) {
-        qtobj.SetControllerVisible(true);
-    }
+    show_side('f' + currentitem);
 }
 
 function previous_card() {
-    document.getElementById('f' + currentitem).style.display = "none";
-    document.getElementById('b' + currentitem).style.display = "none";
+    hide_side('f' + currentitem);
+    hide_side('b' + currentitem);
     do {
         currentitem--;
         if (currentitem < 0) {
             currentitem = maxitems - 1;
         }
     } while (cards[currentitem] !== true);
-    document.getElementById('f' + currentitem).style.display = "table-cell";
-    qtobj = document.getElementById('bell_f' + currentitem + '_player');
-    if (qtobj) {
-        qtobj.SetControllerVisible(true);
-    }
+    show_side('f' + currentitem);
 }
 
 function remove_card() {
     remaining--;
     document.getElementById('remain').innerHTML = remaining;
     if (remaining === 0) {
-        document.getElementById('f' + currentitem).style.display = "none";
-        document.getElementById('b' + currentitem).style.display = "none";
+        hide_side('f' + currentitem);
+        hide_side('b' + currentitem);
         document.getElementById('finished').style.display = "table-cell";
         document.getElementById('next').disabled = true;
         document.getElementById('previous').disabled = true;
@@ -97,26 +126,16 @@ function remove_card() {
 
 function togglecard() {
     var questionobj = document.getElementById("questiondiv");
-    var answerobj = document.getElementById("answerdiv");
     var api;
     if (questionobj.style.display === "none") {
-        questionobj.style.display = "table-cell";
+        hide_side('answerdiv');
+        show_side('questiondiv');
 
-        // Controls the quicktime player switching.
-        answerobj.style.display = "none";
-        if (atype === 2 || atype === 3) {
-            bellobj = document.getElementById('bell_a_player');
-            bellobj.Stop();
-            bellobj.SetControllerVisible(false);
-        }
+        // Controls the video player switching.
         if (atype === 4) {
             api = $('#bell_a_player').data('flowplayer');
             api.stop();
             api.unload();
-        }
-        if (qtype === 2 || atype === 3) {
-            bellobj = document.getElementById('bell_q_player');
-            bellobj.SetControllerVisible(true);
         }
         if (qtype === 4) {
             api = $('#bell_q_player').data('flowplayer');
@@ -126,14 +145,10 @@ function togglecard() {
             api.play();
         }
     } else {
-        questionobj.style.display = "none";
-        answerobj.style.display = "table-cell";
+        hide_side('questiondiv');
+        show_side('answerdiv');
 
-        // Controls the quicktime player switching.
-        if (atype === 2 || atype === 3) {
-            bellobj = document.getElementById('bell_a_player');
-            bellobj.SetControllerVisible(true);
-        }
+        // Controls the video player switching.
         if (atype === 4) {
             api = $('#bell_a_player').data('flowplayer');
             api.bind("error", function(e, api) {
@@ -141,15 +156,16 @@ function togglecard() {
             });
             api.play();
         }
-        if (qtype === 2 || atype === 3) {
-            bellobj = document.getElementById('bell_q_player');
-            bellobj.Stop();
-            bellobj.SetControllerVisible(false);
-        }
         if (qtype === 4) {
             api = $('#bell_q_player').data('flowplayer');
             api.stop();
             api.unload();
         }
     }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start_first_sound);
+} else {
+    start_first_sound();
 }

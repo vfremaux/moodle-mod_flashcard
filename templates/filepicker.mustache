@@ -1,0 +1,48 @@
+{{!
+    This file is part of The Flashcard Module
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_flashcard/filepicker
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * picker - html of the core file picker
+    * name - name and id of the hidden field
+    * draftitemid - draft area item id
+    * nonjsurl - url of the file manager used without javascript
+
+    Example context (json):
+    {
+        "picker": "<div>File picker</div>",
+        "name": "questionimage",
+        "draftitemid": 123456,
+        "nonjsurl": "https://example.com/repository/draftfiles_manager.php?action=browse"
+    }
+}}
+<!-- mod_flashcard/filepicker -->
+{{{picker}}}
+<input type="hidden" name="{{name}}" id="{{name}}" value="{{draftitemid}}" class="filepickerhidden">
+<noscript>
+    <div>
+        <object type="text/html" data="{{nonjsurl}}" height="160" width="600" style="border: 1px solid #000"></object>
+    </div>
+</noscript>
+<!-- /mod_flashcard/filepicker -->

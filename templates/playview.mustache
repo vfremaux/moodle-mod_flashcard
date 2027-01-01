@@ -1,0 +1,94 @@
+{{!
+    This file is part of The Flashcard Module
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_flashcard/playview
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * questionsmediatype - media type of the question side
+    * answersmediatype - media type of the answer side
+    * maxitems - number of cards in the deck
+    * heading - html of the title
+    * question - question side, see mod_flashcard/cardside
+    * answer - answer side, see mod_flashcard/cardside
+    * remaining - number of remaining cards
+    * igotitbutton - html of the success button
+    * ifailedbutton - html of the failure button
+    * decksurl - url of the deck table
+
+    Example context (json):
+    {
+        "questionsmediatype": 0,
+        "answersmediatype": 0,
+        "maxitems": 12,
+        "heading": "<h2>My flashcards</h2>",
+        "question": {
+            "id": "questiondiv",
+            "class": "flashcard-question",
+            "hidden": false,
+            "text": "<p>Question</p>"
+        },
+        "answer": {
+            "id": "answerdiv",
+            "class": "flashcard-answer",
+            "hidden": true,
+            "text": "<p>Answer</p>"
+        },
+        "remaining": 12,
+        "igotitbutton": "<button type='button'>I got it</button>",
+        "ifailedbutton": "<button type='button'>I missed</button>",
+        "decksurl": "https://example.com/mod/flashcard/view.php?id=2&view=checkdecks"
+    }
+}}
+<!-- mod_flashcard/playview -->
+<script>
+    var qtype = "{{questionsmediatype}}";
+    var atype = "{{answersmediatype}}";
+    var maxitems = {{maxitems}};
+</script>
+<div id="flashcard-board">
+    <div id="flashcard-header">
+        {{{heading}}}
+        <p>{{#str}}instructions, mod_flashcard{{/str}}</p>
+    </div>
+
+    <div class="flashcard-center">
+        {{#question}}
+        {{> mod_flashcard/cardside}}
+        {{/question}}
+        {{#answer}}
+        {{> mod_flashcard/cardside}}
+        {{/answer}}
+    </div>
+
+    <div id="flashcard-controls">
+        <p>{{#str}}cardsremaining, mod_flashcard{{/str}}: <span id="remain">{{remaining}}</span></p>
+
+        {{{igotitbutton}}}
+        {{{ifailedbutton}}}
+
+        <div class="flashcard-screenlinks">
+            <a href="{{decksurl}}">{{#str}}backtodecks, mod_flashcard{{/str}}</a>
+        </div>
+    </div>
+</div>
+<!-- /mod_flashcard/playview -->

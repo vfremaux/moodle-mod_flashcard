@@ -88,6 +88,7 @@ function flashcard_supports($feature) {
  * (defined by the form in mod.html) this function
  * will create a new instance and return the id number
  * of the new instance.
+ * @param object $flashcard
  */
 function flashcard_add_instance($flashcard) {
     global $DB;
@@ -131,6 +132,7 @@ function flashcard_add_instance($flashcard) {
  * Given an object containing all the necessary data,
  * (defined by the form in mod.html) this function
  * will update an existing instance with new data.
+ * @param object $flashcard
  */
 function flashcard_update_instance($flashcard) {
     global $DB;
@@ -176,6 +178,7 @@ function flashcard_update_instance($flashcard) {
  * Given an ID of an instance of this module,
  * this function will permanently delete the instance
  * and any data that depends on it.
+ * @param int $id
  */
 function flashcard_delete_instance($id) {
     global $DB;
@@ -210,8 +213,12 @@ function flashcard_delete_instance($id) {
  * Return a small object with summary information about what a
  * user has done with a given particular instance of this module
  * Used for user activity reports.
- * $return->time = the time they did it
- * $return->info = a short text description
+ * return->time = the time they did it
+ * return->info = a short text description
+ * @param object $course
+ * @param object $user
+ * @param object $mod
+ * @param object $flashcard
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_user_outline($course, $user, $mod, $flashcard) {
@@ -290,7 +297,6 @@ function flashcard_scale_used_anywhere($scaleid) {
  * @param object $course
  * @param bool $isteacher
  * @param int $timestart
- * @uses $CFG
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_print_recent_activity($course, $isteacher, $timestart) {
@@ -300,11 +306,9 @@ function flashcard_print_recent_activity($course, $isteacher, $timestart) {
 /**
  * Must return an array of grades for a given instance of this module,
  * indexed by user.  It also returns a maximum allowed grade.
- *
- *    $return->grades = array of grades;
- *    $return->maxgrade = maximum allowed grade;
- *
- *    return $return;
+ *    return->grades = array of grades;
+ *    return->maxgrade = maximum allowed grade;
+ * @param int $flashcardid
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_grades($flashcardid) {
@@ -347,10 +351,11 @@ function flashcard_get_participants($flashcardid) {
  * it has support for grading and scales. Commented code should be
  * modified if necessary. See forum, glossary or journal modules
  * as reference.
+ * @param int $flashcardid
+ * @param int $scaleid
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_scale_used($flashcardid, $scaleid) {
-
     $return = false;
 
     return $return;
@@ -383,19 +388,21 @@ function flashcard_pluginfile($course, $cm, $context, $filearea, $args, $forcedo
         return false;
     }
 
-    $allfileareas = ['intro',
-                          'questionsoundfile',
-                          'questionimagefile',
-                          'questionvideofile',
-                          'answersoundfile',
-                          'answerimagefile',
-                          'answervideofile',
-                          'customfront',
-                          'customempty',
-                          'customback',
-                          'customreview',
-                          'customreviewed',
-                          'customreviewempty'];
+    $allfileareas = [
+        'intro',
+        'questionsoundfile',
+        'questionimagefile',
+        'questionvideofile',
+        'answersoundfile',
+        'answerimagefile',
+        'answervideofile',
+        'customfront',
+        'customempty',
+        'customback',
+        'customreview',
+        'customreviewed',
+        'customreviewempty',
+    ];
 
     if (!in_array($filearea, $allfileareas)) {
         return false;
@@ -537,22 +544,22 @@ function flashcard_reset_userdata($data) {
 /**
  * Called by course/reset.php
  *
- * @param $mform form passed by reference
+ * @param object $mform form passed by reference
  */
-function flashcard_reset_course_form_definition(&$mform) {
+function flashcard_reset_course_form_definition($mform) {
     $mform->addElement('header', 'flashcardheader', get_string('modulenameplural', 'flashcard'));
     $mform->addElement('checkbox', 'reset_flashcard_all', get_string('resetflashcardstates', 'flashcard'));
 }
 
 /**
  * Course reset form defaults.
+ * @param object $course
  * @return array
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function flashcard_reset_course_form_defaults($course) {
     return ['reset_flashcard_all' => 1];
 }
-
 
 /**
  * This function allows the tool_dbcleaner to register integrity checks
@@ -596,7 +603,7 @@ function flashcard_extend_settings_navigation(settings_navigation $settingsnav, 
         $flashcard = $DB->get_record('flashcard', ['id' => $settingsnav->get_page()->cm->instance]);
         if (
             ($flashcard->questionsmediatype == FLASHCARD_MEDIA_TEXT) &&
-                ($flashcard->answersmediatype == FLASHCARD_MEDIA_TEXT)
+            ($flashcard->answersmediatype == FLASHCARD_MEDIA_TEXT)
         ) {
             $params = ['id' => $settingsnav->get_page()->cm->id];
             $reportlink = new moodle_url("/mod/flashcard/import.php", $params);

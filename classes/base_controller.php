@@ -62,7 +62,7 @@ class base_controller {
 
     /**
      * Constructor.
-     * @param object $tracker
+     * @param object $flashcard
      * @param object $cm course module
      * @param string $url
      */

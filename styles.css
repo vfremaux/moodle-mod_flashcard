@@ -56,6 +56,7 @@
 
 .flashcard-question-video {
     background-position: 50% 50%;
+    background-repeat: no-repeat;
     border-style: dashed;
     display: table-cell;
     height: 400px;
@@ -78,6 +79,7 @@
 
 .flashcard-answer-video {
     background-position: 50% 50%;
+    background-repeat: no-repeat;
     border-style: dashed;
     display: table-cell;
     height: 400px;
@@ -185,5 +187,9 @@
 }
 
 .flashcard-backlink {
+    text-align: center;
+}
+
+#flashcard-controls {
     text-align: center;
 }
