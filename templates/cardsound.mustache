@@ -1,0 +1,38 @@
+{{!
+    This file is part of The Flashcard Module
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_flashcard/cardsound
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * data-autostart - read by js/module.js
+
+    Context variables required for this template:
+    * id - base name of the player id
+    * soundurl - url of the sound file
+    * autostart - true if the sound starts as soon as its card side is shown
+
+    Example context (json):
+    {"id": "bell_q", "soundurl": "https://example.com/card.mp3", "autostart": true}
+}}
+<!-- mod_flashcard/cardsound -->
+<audio id="{{id}}_player"
+    src="{{soundurl}}"
+    controls preload="none"{{#autostart}} data-autostart="1"{{/autostart}} onclick="event.stopPropagation()"></audio>
+<!-- /mod_flashcard/cardsound -->

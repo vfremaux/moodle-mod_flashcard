@@ -35,6 +35,7 @@
  * Useful templating functions from an older project of mine, hacked for Moodle
  * @param string $template the template's file name from $CFG->sitedir
  * @param array $infomap a hash containing pairs of param => data to replace in template
+ * @param string $lang forced language if set
  * @return a fully resolved template where all data has been injected
  */
 function flashcard_compile_mail_template($template, $infomap, $lang = '') {
@@ -61,7 +62,5 @@ function flashcard_compile_mail_template($template, $infomap, $lang = '') {
  * @return string the template's content or false if no template file is available
  */
 function flashcard_get_mail_template($virtual, $lang = '') {
-
     return new lang_string($virtual.'_tpl', 'mod_flashcard', '', $lang);
-
 }

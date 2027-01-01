@@ -25,19 +25,19 @@
 
     Context variables required for this template:
     * boostrapdivider - number of grid columns of a deck
-    * decks - the decks, with heading, strdeck and deck (html)
+    * decks - the decks, with header, strdeck and deck (html)
 
     Example context (json):
     {
         "boostrapdivider": 6,
         "decks": [
             {
-                "heading": "<h2>Difficult cards</h2>",
+                "header": "<h2>Difficult cards</h2>",
                 "strdeck": "Remains: 3 card(s)",
                 "deck": "<a href='#'>Play</a>"
             },
             {
-                "heading": "<h2>Easy cards</h2>",
+                "header": "<h2>Easy cards</h2>",
                 "strdeck": "Remains: 0 card(s)",
                 "deck": "<span>Empty</span>"
             }
@@ -51,7 +51,7 @@
         {{#decks}}
         <div class="col-md-{{boostrapdivider}} span{{boostrapdivider}}">
 
-            {{{heading}}}
+            {{{header}}}
 
             {{{strdeck}}}
             <br>

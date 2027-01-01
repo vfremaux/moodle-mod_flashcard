@@ -17,7 +17,7 @@
 /**
  * A scheduled task for flashcard cron.
  *
- * @todo MDL-44734 This job will be split up properly.
+ * TODO MDL-44734 This job will be split up properly.
  *
  * @package    mod_flashcard
  * @copyright  2018 Valery Fremaux <valery.fremaux@gmail.com>
@@ -37,7 +37,6 @@ namespace mod_flashcard\task;
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class cron_task extends \core\task\scheduled_task {
-
     /**
      * Get a descriptive name for this task (shown to admins).
      *
@@ -52,8 +51,7 @@ class cron_task extends \core\task\scheduled_task {
      */
     public function execute() {
         global $CFG;
-        require_once($CFG->dirroot . '/mod/flashcard/cronlib.php');
+        require_once($CFG->dirroot.'/mod/flashcard/cronlib.php');
         flashcard_cron_task();
     }
-
 }

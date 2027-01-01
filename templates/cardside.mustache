@@ -1,0 +1,57 @@
+{{!
+    This file is part of The Flashcard Module
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_flashcard/cardside
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * id - id of the card side
+    * class - css class of the card side
+    * hidden - true if the side is not visible when the page loads
+    * backgroundurl - url of the custom background, if any
+    * image - html of the image, if any
+    * imageandsound - true if the side has both an image and a sound
+    * sound - html of the sound player, if any
+    * video - html of the video player, if any
+    * text - html of the text, if any
+
+    Example context (json):
+    {
+        "id": "questiondiv",
+        "class": "flashcard-question",
+        "hidden": false,
+        "backgroundurl": "https://example.com/back.png",
+        "text": "<p>Question</p>"
+    }
+}}
+<!-- mod_flashcard/cardside -->
+<div id="{{id}}"
+    class="{{class}}"
+    style="{{#hidden}}display: none;{{/hidden}}{{#backgroundurl}} background-image: url('{{backgroundurl}}');{{/backgroundurl}}"
+    onclick="javascript:togglecard()">
+    {{{image}}}
+    {{#imageandsound}}<br>{{/imageandsound}}
+    {{{sound}}}
+    {{{video}}}
+    {{{text}}}
+</div>
+<!-- /mod_flashcard/cardside -->

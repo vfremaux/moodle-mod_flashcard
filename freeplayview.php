@@ -71,7 +71,7 @@ var atype = "'.$flashcard->answersmediatype.'";
 
 $autoplay = ($flashcard->audiostart) ? 'true' : 'false';
 
-$template = new StdClass;
+$template = new StdClass();
 
 $i = 0;
 
@@ -83,7 +83,7 @@ if ($flashcard->flipdeck) {
 }
 
 foreach ($subquestions as $subquestion) {
-    $qtpl = new StdClass;
+    $qtpl = new StdClass();
     $qtpl->i = $i;
     $qtpl->divid = "f$i";
     $qtpl->divstyle = ($i > 0) ? 'display:none' : '';
@@ -99,32 +99,21 @@ foreach ($subquestions as $subquestion) {
         $subquestion->questiontext = $tmp;
         $back = 'answer';
         $front = 'question';
-        // Flip media types.
-        $tmp = $flashcard->answersmediatype;
-        $flashcard->answersmediatype = $flashcard->questionsmediatype;
-        $flashcard->questionsmediatype = $tmp;
-    }
-
-    if ($flashcard->flipdeck) {
-        // Flip card side values.
-        $tmp = $subquestion->answertext;
-        $subquestion->answertext = $subquestion->questiontext;
-        $subquestion->questiontext = $tmp;
     }
 
     if ($flashcard->questionsmediatype == FLASHCARD_MEDIA_IMAGE) {
         $qtpl->questioncontent = $renderer->print_image($flashcard, "{$back}imagefile/{$subquestion->id}");
     } else if ($flashcard->questionsmediatype == FLASHCARD_MEDIA_SOUND) {
         $fileref = "{$back}soundfile/{$subquestion->id}";
-        $qtpl->questioncontent = $renderer->play_sound($flashcard, $fileref, 'false', false, "bell_b$i");
+        $qtpl->questioncontent = $renderer->play_sound($flashcard, $fileref, $autoplay, "bell_b$i");
     } else if ($flashcard->questionsmediatype == FLASHCARD_MEDIA_VIDEO) {
         $fileref = "{$back}videofile/{$subquestion->id}";
-        $qtpl->questioncontent = $renderer->play_video($flashcard, $fileref, $autoplay, false, "bell_b$i");
+        $qtpl->questioncontent = $renderer->play_video($flashcard, $fileref, $autoplay, "bell_b$i");
     } else if ($flashcard->questionsmediatype == FLASHCARD_MEDIA_IMAGE_AND_SOUND) {
         $qtpl->questioncontent = $renderer->print_image($flashcard, "{$back}imagefile/{$subquestion->id}");
         $qtpl->questioncontent .= "<br/>";
         $fileref = "{$back}soundfile/{$subquestion->id}";
-        $qtpl->questioncontent .= $renderer->play_sound($flashcard, $fileref, $autoplay, false, "bell_b$i");
+        $qtpl->questioncontent .= $renderer->play_sound($flashcard, $fileref, $autoplay, "bell_b$i");
     } else {
         $qtpl->questioncontent = format_text($subquestion->questiontext, FORMAT_HTML);
     }
@@ -135,15 +124,15 @@ foreach ($subquestions as $subquestion) {
         $qtpl->answercontent = $renderer->print_image($flashcard, "{$front}imagefile/{$subquestion->id}");
     } else if ($flashcard->answersmediatype == FLASHCARD_MEDIA_SOUND) {
         $fileref = "{$front}soundfile/{$subquestion->id}";
-        $qtpl->answercontent = $renderer->play_sound($flashcard, $fileref, 'false', false, "bell_f$i");
+        $qtpl->answercontent = $renderer->play_sound($flashcard, $fileref, $autoplay, "bell_f$i");
     } else if ($flashcard->answersmediatype == FLASHCARD_MEDIA_VIDEO) {
         $fileref = "{$front}videofile/{$subquestion->id}";
-        $qtpl->answercontent = $renderer->play_video($flashcard, $fileref, $autoplay, false, "bell_f$i");
+        $qtpl->answercontent = $renderer->play_video($flashcard, $fileref, $autoplay, "bell_f$i");
     } else if ($flashcard->answersmediatype == FLASHCARD_MEDIA_IMAGE_AND_SOUND) {
         $qtpl->answercontent = $renderer->print_image($flashcard, "{$front}imagefile/{$subquestion->id}");
         $qtpl->answercontent .= "<br/>";
         $fileref = "{$front}soundfile/{$subquestion->id}";
-        $qtpl->answercontent .= $renderer->play_sound($flashcard, $fileref, $autoplay, false, "bell_f$i");
+        $qtpl->answercontent .= $renderer->play_sound($flashcard, $fileref, $autoplay, "bell_f$i");
     } else {
         $qtpl->answercontent = format_text($subquestion->answertext, FORMAT_HTML);
     }

@@ -129,10 +129,9 @@ function flashcard_import(&$flashcard) {
     }
 
     $options = $DB->get_record('question_match', ['question' => $question->id]);
-    list($usql, $params) = $DB->get_in_or_equal(explode(',', $options->subquestions));
+    [$usql, $params] = $DB->get_in_or_equal(explode(',', $options->subquestions));
     $select = "id $usql AND answertext != '' AND questiontext != ''";
     if ($subquestions = $DB->get_records_select('question_match_sub', $select, $params)) {
-
         // Cleanup the flashcard.
         $DB->delete_records('flashcard_card', ['flashcardid' => $flashcard->id]);
         $DB->delete_records('flashcard_deckdata', ['flashcardid' => $flashcard->id]);
@@ -211,7 +210,7 @@ function flashcard_get_deck_status(&$flashcard, $userid = 0) {
     }
     if ($flashcard->decks >= 4 && $dk4 > 0) {
         $status->decks[3]->lastaccess = flashcard_get_lastaccessed($flashcard, 4, $userid);
-        $status->decks[3]->reactivate = (time() > ($status->decks[3]->lastaccess + $flashcard->deck4_delay));
+        $status->decks[3]->reactivate = (time() > ($status->decks[3]->lastaccess + $flashcard->deck4_delay * HOURSECS));
     }
 
     return $status;
@@ -308,8 +307,11 @@ function flashcard_get_card_status(&$flashcard) {
 /**
  * New media renderers cannot be used because not tunable in autoplay.
  * To be removed as deprecated: Dewplayer is more stable.
+ * @param object $flashcard
+ * @param string|moodle_url $url
+ * @param string $htmlid
  */
-function flashcard_mp3_player(&$flashcard, $url, $htmlid) {
+function flashcard_mp3_player($flashcard, $url, $htmlid) {
     global $CFG;
 
     $audiostart = ($flashcard->audiostart) ? 'no' : 'yes&autoPlay=yes';
@@ -338,11 +340,11 @@ function flashcard_mp3_player(&$flashcard, $url, $htmlid) {
  * Builds the Dewplayer audio player.
  *
  * @param object $flashcard
- * @param string $url the sound file url
+ * @param string|moodle_url $url the sound file url
  * @param string $htmlid
  * @return string
  */
-function flashcard_mp3_dewplayer(&$flashcard, $url, $htmlid) {
+function flashcard_mp3_dewplayer($flashcard, $url, $htmlid) {
     global $CFG;
 
     $audiostart = ($flashcard->audiostart) ? 1 : 0;

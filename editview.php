@@ -46,7 +46,6 @@ if ($mform->is_cancelled()) {
 }
 
 if ($data = $mform->get_data()) {
-
     $validqkeys = [];
 
     // Add or update cards.
@@ -55,7 +54,6 @@ if ($data = $mform->get_data()) {
         $akeys[] = 'a0';
         $validqkeys['q0'] = $DB->get_record('flashcard_deckdata', ['id' => $data->cardid]);
     } else {
-
         // Prepare all new cards we need.
 
         $keys = array_keys((array)$data);    // Get the key value of all the fields submitted.
@@ -68,14 +66,12 @@ if ($data = $mform->get_data()) {
         $deckusers = $DB->get_records('flashcard_card', $params, 'userid', 'DISTINCT userid, userid');
 
         foreach ($qkeys as $qkey) {
-
             // For new cards : get a new record, insert it and use it for update.
             if (preg_match('/^qs/', $qkey)) {
                 continue; // Sounds will be processed at same time than images.
             }
 
             if (preg_match('/qi?/', $qkey)) {
-
                 // If empty question, do not add.
                 if (optional_param($qkey, '', PARAM_TEXT) == '') {
                     continue;
@@ -87,7 +83,7 @@ if ($data = $mform->get_data()) {
                 $akey = preg_replace('/^q/', 'a', $qkey);
                 $data->$akey = optional_param($akey, '', PARAM_TEXT);
 
-                $card = new StdClass;
+                $card = new StdClass();
                 $card->flashcardid = $flashcard->id;
                 $card->questiontext = ''; // Empty field values will be filled later.
                 $card->answertext = ''; // Empty field values will be filled later.
@@ -117,7 +113,6 @@ if ($data = $mform->get_data()) {
 
     // Process all validated new cards.
     foreach ($validqkeys as $qkey => $card) {
-
         if ($flashcard->questionsmediatype == FLASHCARD_MEDIA_TEXT) {
             $card->questiontext = required_param($qkey, PARAM_CLEANHTML);
         } else {
@@ -127,8 +122,13 @@ if ($data = $mform->get_data()) {
                 $filepickeritemid = required_param($qkey, PARAM_INT);
                 $card->questiontext = '';
                 if (!$fs->is_area_empty($usercontext->id, 'user', 'draft', $filepickeritemid, true)) {
-                    file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard',
-                                               'questionimagefile', $card->id);
+                    file_save_draft_area_files(
+                        $filepickeritemid,
+                        $context->id,
+                        'mod_flashcard',
+                        'questionimagefile',
+                        $card->id
+                    );
                     $savedfiles = $fs->get_area_files($context->id, 'mod_flashcard', 'questionimagefile', $card->id);
                     $savedfile = array_pop($savedfiles);
                 }
@@ -136,8 +136,13 @@ if ($data = $mform->get_data()) {
                 $filepickeritemid = required_param($qkey, PARAM_INT);
                 $card->questiontext = '';
                 if (!$fs->is_area_empty($usercontext->id, 'user', 'draft', $filepickeritemid, true)) {
-                    file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard',
-                                               'questionsoundfile', $card->id);
+                    file_save_draft_area_files(
+                        $filepickeritemid,
+                        $context->id,
+                        'mod_flashcard',
+                        'questionsoundfile',
+                        $card->id
+                    );
                     $savedfiles = $fs->get_area_files($context->id, 'mod_flashcard', 'questionsoundfile', $card->id);
                     $savedfile = array_pop($savedfiles);
                 }
@@ -145,8 +150,13 @@ if ($data = $mform->get_data()) {
                 $filepickeritemid = required_param($qkey, PARAM_INT);
                 $card->questiontext = '';
                 if (!$fs->is_area_empty($usercontext->id, 'user', 'draft', $filepickeritemid, true)) {
-                    file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard',
-                                               'questionvideofile', $card->id);
+                    file_save_draft_area_files(
+                        $filepickeritemid,
+                        $context->id,
+                        'mod_flashcard',
+                        'questionvideofile',
+                        $card->id
+                    );
                     $savedfiles = $fs->get_area_files($context->id, 'mod_flashcard', 'questionvideofile', $card->id, '', false);
                     $savedfile = array_pop($savedfiles);
                 }
@@ -155,19 +165,41 @@ if ($data = $mform->get_data()) {
                 $filepickeritemid = required_param($qkey, PARAM_INT);
                 $imagesavedid = '';
                 if (!$fs->is_area_empty($usercontext->id, 'user', 'draft', $filepickeritemid, true)) {
-                    file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard',
-                                               'questionimagefile', $card->id);
-                    $imagesavedfiles = $fs->get_area_files($context->id, 'mod_flashcard',
-                                                           'questionimagefile', $card->id, '', false);
+                    file_save_draft_area_files(
+                        $filepickeritemid,
+                        $context->id,
+                        'mod_flashcard',
+                        'questionimagefile',
+                        $card->id
+                    );
+                    $imagesavedfiles = $fs->get_area_files(
+                        $context->id,
+                        'mod_flashcard',
+                        'questionimagefile',
+                        $card->id,
+                        '',
+                        false
+                    );
                     $imagesavedfile = array_pop($imagesavedfiles);
                 }
                 $soundsavedid = '';
                 $filepickeritemid = required_param(preg_replace('/^qi/', 'qs', $qkey), PARAM_INT);
                 if (!$fs->is_area_empty($usercontext->id, 'user', 'draft', $filepickeritemid, true)) {
-                    file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard',
-                                               'questionsoundfile', $card->id);
-                    $soundsavedfiles = $fs->get_area_files($context->id, 'mod_flashcard',
-                                                           'questionimagefile', $card->id, '', false);
+                    file_save_draft_area_files(
+                        $filepickeritemid,
+                        $context->id,
+                        'mod_flashcard',
+                        'questionsoundfile',
+                        $card->id
+                    );
+                    $soundsavedfiles = $fs->get_area_files(
+                        $context->id,
+                        'mod_flashcard',
+                        'questionimagefile',
+                        $card->id,
+                        '',
+                        false
+                    );
                     $soundsavedfile = array_pop($soundsavedfiles);
                 }
             }
@@ -184,22 +216,15 @@ if ($data = $mform->get_data()) {
             }
 
             if ($flashcard->answersmediatype == FLASHCARD_MEDIA_IMAGE) {
-
                 $filepickeritemid = required_param($akey, PARAM_INT);
                 file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard', 'answerimagefile', $card->id);
-
             } else if ($flashcard->answersmediatype == FLASHCARD_MEDIA_SOUND) {
-
                 $filepickeritemid = required_param($akey, PARAM_INT);
                 file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard', 'answersoundfile', $card->id);
-
             } else if ($flashcard->answersmediatype == FLASHCARD_MEDIA_VIDEO) {
-
                 $filepickeritemid = required_param($akey, PARAM_INT);
                 file_save_draft_area_files($filepickeritemid, $context->id, 'mod_flashcard', 'answervideofile', $card->id);
-
             } else {
-
                 // Combine image and sound in one single field.
                 $imagesavedid = '';
                 $filepickeritemid = required_param($akey, PARAM_CLEANHTML);
@@ -230,7 +255,7 @@ if ($cardid) {
     $card->id = $cm->id;
     $mform->set_data($card);
 } else {
-    $data = new StdClass;
+    $data = new StdClass();
     $data->id = $cm->id;
     $mform->set_data($data);
 }

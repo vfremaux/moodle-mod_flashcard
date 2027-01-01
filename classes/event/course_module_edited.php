@@ -35,7 +35,6 @@ namespace mod_flashcard\event;
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class course_module_edited extends \core\event\course_module_viewed {
-
     /**
      * Init method.
      */

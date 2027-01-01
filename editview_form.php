@@ -38,12 +38,10 @@ require_once($CFG->libdir.'/formslib.php');
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class CardEdit_Form extends moodleform {
-
     /**
      * Form definition.
      */
     public function definition() {
-
         $mform = $this->_form;
 
         // Course module id.
@@ -67,7 +65,7 @@ class CardEdit_Form extends moodleform {
 
         for ($i = 0; $i < $num; $i++) {
             $cardnum = $i + 1;
-            $mform->addElement('header', 'card'.$i, get_string('card', 'flashcard'). ' '.$cardnum);
+            $mform->addElement('header', 'card'.$i, get_string('card', 'flashcard').' '.$cardnum);
             $mform->addElement('html', '<table width=100%">');
             $mform->addElement('html', '<tr><td width="50%">');
 
@@ -85,8 +83,8 @@ class CardEdit_Form extends moodleform {
 
     /**
      * Builds an appropriate card content form widget depending on card content media type
-     * @param text $side 'front' or 'back'
-     * @param $podid id of the card item in the form
+     * @param string $side 'front' or 'back'
+     * @param int $podid id of the card item in the form
      */
     protected function build_card_element($side, $podid) {
         global $COURSE;
@@ -118,7 +116,7 @@ class CardEdit_Form extends moodleform {
 
     /**
      * preloads existing images
-     *
+     * @param object $data
      */
     public function set_data($data) {
         global $DB;
@@ -146,9 +144,12 @@ class CardEdit_Form extends moodleform {
 
     /**
      * prepares preloaded file area with existing file, or new filearea for the filepicker
-     *
+     * @param object $card
+     * @param string $side
+     * @param string $mediatype
+     * @param objectref $data
      */
-    protected function setup_card_filearea(&$card, $side, $mediatype, &$data) {
+    protected function setup_card_filearea($card, $side, $mediatype, &$data) {
         global $COURSE;
 
         $sideprefix = substr($side, 0, 1);

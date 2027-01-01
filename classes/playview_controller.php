@@ -51,21 +51,18 @@ class playview_controller extends base_controller {
 
         switch ($cmd) {
             case 'initialize':
-            case 'reset': {
+            case 'reset':
                 $this->data->deck = optional_param('deck', 1, PARAM_INT);
                 break;
-            }
 
             case 'ifailed':
-            case 'igotit': {
+            case 'igotit':
                 $this->data->cardid = required_param('cardid', PARAM_INT);
                 break;
-            }
 
-            case 'deck': {
+            case 'deck':
                 $this->data->deck = required_param('deck', PARAM_INT);
                 break;
-            }
         }
 
         $this->received = true;
@@ -100,10 +97,9 @@ class playview_controller extends base_controller {
         parent::process();
 
         switch ($this->cmd) {
-
             /* ********************************** initialize a deck *************************************** */
 
-            case 'initialize': {
+            case 'initialize':
                 $select = "flashcardid = ? AND userid = ? AND deck = ? ";
                 $params = [$this->flashcard->id, $USER->id, $this->data->deck];
                 // Forget the cards of a previous play, maybe in another flashcard.
@@ -113,11 +109,10 @@ class playview_controller extends base_controller {
                 }
                 unset($SESSION->flashcard_consumed);
                 break;
-            }
 
             /* ********************************** reset a deck *************************************** */
 
-            case 'reset': {
+            case 'reset':
                 if (!empty($SESSION->flashcard_initials)) {
                     $initials = explode(',', $SESSION->flashcard_initials);
                     [$usql, $params] = $DB->get_in_or_equal($initials);
@@ -128,11 +123,10 @@ class playview_controller extends base_controller {
                 }
                 unset($SESSION->flashcard_consumed);
                 break;
-            }
 
             /* ********************************* a card was declared right ************************ */
 
-            case 'igotit': {
+            case 'igotit':
                 $card = $this->get_user_card();
                 $olddeck = $card->deck;
                 if ($card->deck < $this->flashcard->decks) {
@@ -158,7 +152,6 @@ class playview_controller extends base_controller {
 
                 $completion = new completion_info($COURSE);
                 if ($completion->is_enabled($this->cm)) {
-
                     // All cards in flashcard.
                     $params = [
                         'flashcardid' => $this->flashcard->id,
@@ -166,9 +159,7 @@ class playview_controller extends base_controller {
                     $allcards = $DB->count_records('flashcard_deckdata', $params);
 
                     if ($this->flashcard->completionallgood) {
-
                         if ($olddeck == $this->flashcard->decks - 1) {
-
                             // Note : decks are numbered from 1 to flashcards->decks value.
                             $params = [
                                 'userid' => $USER->id,
@@ -198,11 +189,10 @@ class playview_controller extends base_controller {
                     }
                 }
                 break;
-            }
 
             /* **************************** a card was declared wrong **************************** */
 
-            case 'ifailed': {
+            case 'ifailed':
                 $card = $this->get_user_card();
                 $card->lastaccessed = time();
                 $card->accesscount++;
@@ -218,7 +208,6 @@ class playview_controller extends base_controller {
                 // Note allgood cannot win with a failed card as card do not move.
                 $completion = new completion_info($COURSE);
                 if ($completion->is_enabled($this->cm)) {
-
                     // All cards in flashcard.
                     $params = [
                         'flashcardid' => $this->flashcard->id,
@@ -239,7 +228,6 @@ class playview_controller extends base_controller {
                     }
                 }
                 break;
-            }
         }
     }
 }

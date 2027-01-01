@@ -39,7 +39,6 @@ require_once($CFG->dirroot.'/mod/flashcard/backup/moodle2/backup_flashcard_steps
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class backup_flashcard_activity_task extends backup_activity_task {
-
     /**
      * No specific settings for this activity.
      */
@@ -65,18 +64,18 @@ class backup_flashcard_activity_task extends backup_activity_task {
 
         return $content;
 
-        $base = preg_quote($CFG->wwwroot . '/mod/flashcard', '#');
+        $base = preg_quote($CFG->wwwroot.'/mod/flashcard', '#');
 
-        $pattern = "#(" . $base . "\/index.php\?id\=)([0-9]+)#";
+        $pattern = "#(".$base."\/index.php\?id\=)([0-9]+)#";
         $content = preg_replace($pattern, '$@FLASHCARDINDEX*$2@$', $content);
 
-        $pattern = "#(" . $base . "\/view.php\?id\=)([0-9]+)#";
+        $pattern = "#(".$base."\/view.php\?id\=)([0-9]+)#";
         $content = preg_replace($pattern, '$@FLASHCARDVIEWBYID*$2@$', $content);
 
-        $pattern = "#(" . $base . "\/report.php\?id\=)([0-9]+)#";
+        $pattern = "#(".$base."\/report.php\?id\=)([0-9]+)#";
         $content = preg_replace($pattern, '$@FLASHCARDREPORT*$2@$', $content);
 
-        $pattern = "#(" . $base . "\/edit.php\?id\=)([0-9]+)#";
+        $pattern = "#(".$base."\/edit.php\?id\=)([0-9]+)#";
         $content = preg_replace($pattern, '$@FLASHCARDEDIT*$2@$', $content);
 
         return $content;

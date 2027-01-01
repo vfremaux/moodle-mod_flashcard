@@ -38,7 +38,6 @@ use moodle_exception;
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class custom_completion extends activity_custom_completion {
-
     /**
      * Fetches the completion state for a given completion rule.
      *
@@ -61,7 +60,6 @@ class custom_completion extends activity_custom_completion {
         $allcards = $DB->count_records('flashcard_deckdata', ['flashcardid' => $flashcard->id]);
 
         if ($rule == 'completionallgood') {
-
             // Match any card that are NOT in last deck.
             $sql = "
                 SELECT
